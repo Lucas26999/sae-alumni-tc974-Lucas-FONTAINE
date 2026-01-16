@@ -1,0 +1,2678 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alumni TC 974 - Projet de Développement Digital</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Variables et styles globaux */
+        :root {
+            --primary-blue: #1A365D;
+            --accent-blue: #3182CE;
+            --light-blue: #EBF8FF;
+            --dark-gray: #2D3748;
+            --medium-gray: #4A5568;
+            --light-gray: #E2E8F0;
+            --white: #FFFFFF;
+            --success: #38A169;
+            --warning: #D69E2E;
+            --shadow: 0 4px 12px rgba(26, 54, 93, 0.1);
+            --transition: all 0.3s ease;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        body {
+            font-family: 'Raleway', sans-serif;
+            color: var(--dark-gray);
+            line-height: 1.7;
+            background-color: #F7FAFC;
+            overflow-x: hidden;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* En-tête et navigation */
+        header {
+            background-color: var(--primary-blue);
+            color: var(--white);
+            padding: 1.5rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: var(--shadow);
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 60px;
+            height: 60px;
+            background-color: var(--accent-blue);
+            border-radius: 8px;
+            font-weight: 800;
+            font-size: 1.8rem;
+        }
+        
+        .logo-text {
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+        
+        .logo-subtitle {
+            font-size: 0.9rem;
+            opacity: 0.8;
+            margin-top: 3px;
+        }
+        
+        .project-info {
+            text-align: right;
+        }
+        
+        .project-author {
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+        
+        .project-date {
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+        
+        /* Navigation par onglets */
+        .tabs-container {
+            background-color: var(--white);
+            border-bottom: 1px solid var(--light-gray);
+            position: sticky;
+            top: 93px;
+            z-index: 999;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+        
+        .tabs-scroll {
+            display: flex;
+            overflow-x: auto;
+            padding: 15px 0;
+            -webkit-overflow-scrolling: touch;
+            scrollbar-width: none;
+        }
+        
+        .tabs-scroll::-webkit-scrollbar {
+            height: 4px;
+        }
+        
+        .tabs-scroll::-webkit-scrollbar-thumb {
+            background-color: var(--accent-blue);
+            border-radius: 2px;
+        }
+        
+        .tab-btn {
+            background: none;
+            border: none;
+            padding: 10px 20px;
+            margin-right: 5px;
+            border-radius: 25px;
+            white-space: nowrap;
+            cursor: pointer;
+            font-family: 'Raleway', sans-serif;
+            font-weight: 600;
+            font-size: 0.95rem;
+            color: var(--medium-gray);
+            transition: var(--transition);
+        }
+        
+        .tab-btn:hover {
+            background-color: var(--light-blue);
+            color: var(--primary-blue);
+        }
+        
+        .tab-btn.active {
+            background-color: var(--accent-blue);
+            color: var(--white);
+            box-shadow: 0 4px 8px rgba(49, 130, 206, 0.3);
+        }
+        
+        /* Contenu principal */
+        main {
+            padding: 2.5rem 0;
+            min-height: calc(100vh - 350px);
+        }
+        
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        .tab-content.active {
+            display: block;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        /* Titres et en-têtes de section */
+        h1 {
+            color: var(--primary-blue);
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 3px solid var(--accent-blue);
+        }
+        
+        h2 {
+            color: var(--primary-blue);
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin: 2.5rem 0 1.2rem;
+        }
+        
+        h3 {
+            color: var(--primary-blue);
+            font-size: 1.4rem;
+            font-weight: 600;
+            margin: 1.8rem 0 1rem;
+        }
+        
+        h4 {
+            color: var(--dark-gray);
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin: 1.5rem 0 0.8rem;
+        }
+        
+        /* Cartes et conteneurs */
+        .card {
+            background-color: var(--white);
+            border-radius: 12px;
+            padding: 2rem;
+            margin-bottom: 1.8rem;
+            box-shadow: var(--shadow);
+            border-left: 5px solid var(--accent-blue);
+            transition: var(--transition);
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(26, 54, 93, 0.15);
+        }
+        
+        .highlight-box {
+            background: linear-gradient(135deg, var(--light-blue) 0%, #F0F9FF 100%);
+            border-left: 5px solid var(--accent-blue);
+            padding: 1.8rem;
+            margin: 1.8rem 0;
+            border-radius: 0 8px 8px 0;
+        }
+        
+        /* Grilles et mises en page */
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(450px, 1fr));
+            gap: 1.8rem;
+            margin: 2rem 0;
+        }
+        
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.8rem;
+            margin: 2rem 0;
+        }
+        
+        /* Sommaire détaillé */
+        .summary-container {
+            background-color: var(--white);
+            border-radius: 12px;
+            padding: 2.5rem;
+            margin: 2rem 0;
+            box-shadow: var(--shadow);
+            border-left: 5px solid var(--primary-blue);
+        }
+        
+        .summary-title {
+            color: var(--primary-blue);
+            font-size: 1.6rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            text-align: center;
+        }
+        
+        .summary-section {
+            margin-bottom: 2rem;
+        }
+        
+        .summary-part {
+            font-weight: 700;
+            color: var(--primary-blue);
+            margin-bottom: 1rem;
+            font-size: 1.2rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid var(--light-blue);
+        }
+        
+        .summary-subpart {
+            margin-left: 1.5rem;
+            margin-bottom: 0.5rem;
+            color: var(--medium-gray);
+            position: relative;
+        }
+        
+        .summary-subpart::before {
+            content: "•";
+            color: var(--accent-blue);
+            font-weight: bold;
+            display: inline-block;
+            width: 1em;
+            margin-left: -1em;
+        }
+        
+        /* Graphiques et visualisations */
+        .chart-container {
+            background-color: var(--white);
+            border-radius: 10px;
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.05);
+        }
+        
+        .chart-title {
+            font-weight: 600;
+            margin-bottom: 1rem;
+            color: var(--primary-blue);
+            text-align: center;
+        }
+        
+        .chart {
+            height: 300px;
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-around;
+            padding: 0 1rem;
+        }
+        
+        .chart-bar {
+            width: 40px;
+            background: linear-gradient(to top, var(--accent-blue), #63B3ED);
+            border-radius: 5px 5px 0 0;
+            position: relative;
+            transition: var(--transition);
+        }
+        
+        .chart-bar:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(49, 130, 206, 0.3);
+        }
+        
+        .chart-label {
+            position: absolute;
+            bottom: -30px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 0.85rem;
+            color: var(--medium-gray);
+            text-align: center;
+            white-space: nowrap;
+        }
+        
+        .chart-value {
+            position: absolute;
+            top: -25px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-weight: 600;
+            color: var(--primary-blue);
+        }
+        
+        /* Galerie d'images */
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+        
+        .gallery-item {
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            transition: var(--transition);
+        }
+        
+        .gallery-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 16px rgba(0,0,0,0.15);
+        }
+        
+        .gallery-img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            display: block;
+        }
+        
+        .gallery-caption {
+            padding: 1rem;
+            background-color: var(--white);
+            font-size: 0.9rem;
+            color: var(--medium-gray);
+        }
+        
+        /* Section vidéo */
+        .video-container {
+            position: relative;
+            width: 100%;
+            max-width: 800px;
+            margin: 2rem auto;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+        
+        .video-embed {
+            width: 100%;
+            height: 450px;
+            border: none;
+        }
+        
+        .video-info {
+            padding: 1.5rem;
+            background-color: var(--white);
+        }
+        
+        .video-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--primary-blue);
+            margin-bottom: 0.5rem;
+        }
+        
+        /* Tableaux */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1.5rem 0;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.05);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        
+        th {
+            background-color: var(--primary-blue);
+            color: var(--white);
+            padding: 1rem;
+            text-align: left;
+            font-weight: 600;
+        }
+        
+        td {
+            padding: 1rem;
+            border-bottom: 1px solid var(--light-gray);
+        }
+        
+        tr:nth-child(even) {
+            background-color: #F8FAFC;
+        }
+        
+        tr:last-child td {
+            border-bottom: none;
+        }
+        
+        /* Éléments de liste */
+        ul, ol {
+            padding-left: 1.5rem;
+            margin: 1rem 0;
+        }
+        
+        li {
+            margin-bottom: 0.5rem;
+        }
+        
+        /* Boutons et contrôles */
+        .btn {
+            display: inline-block;
+            background-color: var(--accent-blue);
+            color: var(--white);
+            padding: 0.8rem 1.5rem;
+            border-radius: 25px;
+            border: none;
+            font-family: 'Raleway', sans-serif;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            text-decoration: none;
+        }
+        
+        .btn:hover {
+            background-color: var(--primary-blue);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(49, 130, 206, 0.3);
+        }
+        
+        /* Pied de page */
+        footer {
+            background-color: var(--primary-blue);
+            color: var(--white);
+            padding: 2.5rem 0;
+            margin-top: 3rem;
+        }
+        
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        
+        .footer-logo {
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+        
+        .footer-info {
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+        
+        .github-link {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--white);
+            text-decoration: none;
+            font-weight: 600;
+        }
+        
+        .github-link:hover {
+            text-decoration: underline;
+        }
+        
+        /* Indicateur de progression */
+        .progress-container {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            z-index: 1000;
+        }
+        
+        .progress-btn {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background-color: var(--accent-blue);
+            color: var(--white);
+            border: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 4px 10px rgba(49, 130, 206, 0.3);
+            transition: var(--transition);
+            font-size: 1.2rem;
+        }
+        
+        .progress-btn:hover {
+            background-color: var(--primary-blue);
+            transform: scale(1.1);
+        }
+        
+        /* Responsive */
+        @media (max-width: 992px) {
+            .grid-2 {
+                grid-template-columns: 1fr;
+            }
+            
+            .grid-3 {
+                grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+            
+            h2 {
+                font-size: 1.6rem;
+            }
+            
+            .summary-container {
+                padding: 1.5rem;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+                gap: 1rem;
+            }
+            
+            .project-info {
+                text-align: center;
+            }
+            
+            .tabs-container {
+                top: 153px;
+            }
+            
+            .video-embed {
+                height: 300px;
+            }
+            
+            .footer-content {
+                flex-direction: column;
+                gap: 1.5rem;
+                text-align: center;
+            }
+            
+            .gallery {
+                grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            }
+            
+            .summary-subpart {
+                margin-left: 1rem;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .container {
+                padding: 0 15px;
+            }
+            
+            .card {
+                padding: 1.5rem;
+            }
+            
+            .tab-btn {
+                padding: 8px 15px;
+                font-size: 0.85rem;
+            }
+            
+            .gallery {
+                grid-template-columns: 1fr;
+            }
+            
+            .video-embed {
+                height: 250px;
+            }
+            
+            .summary-container {
+                padding: 1rem;
+            }
+        }
+        
+        /* Personas et témoignages */
+        .persona-card {
+            background-color: var(--white);
+            border-radius: 10px;
+            padding: 1.5rem;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.08);
+            transition: var(--transition);
+        }
+        
+        .persona-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 16px rgba(0,0,0,0.12);
+        }
+        
+        .persona-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+        
+        .persona-avatar {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background-color: var(--light-blue);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 1.5rem;
+            color: var(--primary-blue);
+            margin-right: 1rem;
+        }
+        
+        .persona-name {
+            font-weight: 700;
+            color: var(--primary-blue);
+            margin-bottom: 3px;
+        }
+        
+        .persona-role {
+            font-size: 0.9rem;
+            color: var(--medium-gray);
+        }
+        
+        /* Statistiques */
+        .stats-container {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            margin: 2rem 0;
+        }
+        
+        .stat-item {
+            text-align: center;
+            padding: 1.5rem;
+            min-width: 150px;
+        }
+        
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--accent-blue);
+            margin-bottom: 5px;
+        }
+        
+        .stat-label {
+            font-size: 0.9rem;
+            color: var(--medium-gray);
+        }
+        
+        /* Timeline */
+        .timeline {
+            position: relative;
+            max-width: 800px;
+            margin: 2rem auto;
+        }
+        
+        .timeline::after {
+            content: '';
+            position: absolute;
+            width: 4px;
+            background-color: var(--accent-blue);
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            margin-left: -2px;
+        }
+        
+        .timeline-item {
+            padding: 10px 40px;
+            position: relative;
+            width: 50%;
+            box-sizing: border-box;
+        }
+        
+        .timeline-item:nth-child(odd) {
+            left: 0;
+        }
+        
+        .timeline-item:nth-child(even) {
+            left: 50%;
+        }
+        
+        .timeline-content {
+            padding: 1.5rem;
+            background-color: var(--white);
+            border-radius: 10px;
+            box-shadow: 0 3px 8px rgba(0,0,0,0.08);
+        }
+        
+        .timeline-date {
+            font-weight: 600;
+            color: var(--accent-blue);
+            margin-bottom: 5px;
+        }
+        
+        /* Section de l'étude de marché */
+        .research-team {
+            display: flex;
+            align-items: center;
+            margin: 2rem 0;
+            padding: 1.5rem;
+            background-color: var(--light-blue);
+            border-radius: 10px;
+        }
+        
+        .team-avatar {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-right: 1.5rem;
+            border: 3px solid var(--accent-blue);
+        }
+        
+        .team-info h4 {
+            margin-top: 0;
+            color: var(--primary-blue);
+        }
+        
+        .team-description {
+            color: var(--medium-gray);
+        }
+        
+        /* Section SWOT */
+        .swot-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+        
+        @media (max-width: 768px) {
+            .swot-container {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        .swot-quadrant {
+            padding: 1.5rem;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.08);
+        }
+        
+        .swot-strengths {
+            background-color: rgba(56, 161, 105, 0.1);
+            border-left: 5px solid #38A169;
+        }
+        
+        .swot-weaknesses {
+            background-color: rgba(245, 101, 101, 0.1);
+            border-left: 5px solid #F56565;
+        }
+        
+        .swot-opportunities {
+            background-color: rgba(49, 130, 206, 0.1);
+            border-left: 5px solid var(--accent-blue);
+        }
+        
+        .swot-threats {
+            background-color: rgba(214, 158, 46, 0.1);
+            border-left: 5px solid #D69E2E;
+        }
+        
+        .swot-title {
+            font-weight: 700;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+        }
+        
+        .swot-strengths .swot-title {
+            color: #22543D;
+        }
+        
+        .swot-weaknesses .swot-title {
+            color: #742A2A;
+        }
+        
+        .swot-opportunities .swot-title {
+            color: var(--primary-blue);
+        }
+        
+        .swot-threats .swot-title {
+            color: #744210;
+        }
+        
+        /* Section identité visuelle */
+        .identity-showcase {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+            align-items: center;
+            margin: 2rem 0;
+        }
+        
+        .logo-display {
+            flex: 1;
+            min-width: 300px;
+            text-align: center;
+        }
+        
+        .logo-large {
+            max-width: 300px;
+            margin: 0 auto 1.5rem;
+        }
+        
+        .color-palette {
+            display: flex;
+            gap: 1rem;
+            margin: 1.5rem 0;
+        }
+        
+        .color-item {
+            width: 80px;
+            height: 80px;
+            border-radius: 8px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 600;
+            font-size: 0.8rem;
+        }
+        
+        .color-primary {
+            background-color: var(--primary-blue);
+        }
+        
+        .color-accent {
+            background-color: var(--accent-blue);
+        }
+        
+        /* Section vidéo avec storyboard */
+        .storyboard {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+        
+        .storyboard-item {
+            text-align: center;
+        }
+        
+        .storyboard-img {
+            width: 100%;
+            height: 150px;
+            object-fit: cover;
+            border-radius: 8px;
+            margin-bottom: 0.5rem;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        
+        .storyboard-time {
+            font-size: 0.8rem;
+            color: var(--accent-blue);
+            font-weight: 600;
+        }
+        
+        .storyboard-desc {
+            font-size: 0.85rem;
+            color: var(--medium-gray);
+        }
+        
+        /* Navigation entre onglets */
+        .tab-navigation {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 3rem;
+            padding-top: 2rem;
+            border-top: 1px solid var(--light-gray);
+        }
+        
+        /* Section CRM */
+        .crm-features {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+        
+        .crm-feature {
+            flex: 1;
+            min-width: 250px;
+            background-color: var(--white);
+            padding: 1.5rem;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.08);
+            border-top: 4px solid var(--accent-blue);
+        }
+        
+        .crm-feature h4 {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--primary-blue);
+        }
+        
+        /* Section du site web */
+        .website-preview {
+            text-align: center;
+            margin: 2rem 0;
+        }
+        
+        .website-img {
+            max-width: 100%;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+            border: 1px solid var(--light-gray);
+        }
+        
+        /* Section des réseaux sociaux */
+        .social-examples {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+        
+        .social-post {
+            background-color: var(--white);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+        }
+        
+        .social-img {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+        }
+        
+        .social-info {
+            padding: 1.5rem;
+        }
+        
+        /* Section de conclusion */
+        .conclusion-highlight {
+            background: linear-gradient(135deg, var(--primary-blue) 0%, #2C5282 100%);
+            color: var(--white);
+            padding: 2.5rem;
+            border-radius: 12px;
+            margin: 2.5rem 0;
+            text-align: center;
+        }
+        
+        .conclusion-highlight h2 {
+            color: var(--white);
+            margin-top: 0;
+        }
+        
+        /* Indicateur de page active */
+        .page-indicator {
+            position: fixed;
+            top: 150px;
+            left: 20px;
+            z-index: 100;
+            background-color: var(--white);
+            padding: 10px 15px;
+            border-radius: 25px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--primary-blue);
+            display: none;
+        }
+        
+        @media (min-width: 1200px) {
+            .page-indicator {
+                display: block;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- En-tête -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo-container">
+                    <div class="logo">TC</div>
+                    <div>
+                        <div class="logo-text">ALUMNI TC 974</div>
+                        <div class="logo-subtitle">Projet de Développement Digital - SAÉ</div>
+                    </div>
+                </div>
+                <div class="project-info">
+                    <div class="project-author">Lucas FONTAINE</div>
+                    <div class="project-date">IUT de La Réunion - Département TC | 2025-2026</div>
+                </div>
+            </div>
+        </div>
+    </header>
+    
+    <!-- Navigation par onglets -->
+    <div class="tabs-container">
+        <div class="container">
+            <div class="tabs-scroll">
+                <button class="tab-btn active" data-tab="tab-1">Introduction & Sommaire</button>
+                <button class="tab-btn" data-tab="tab-2">Contexte & Enjeux</button>
+                <button class="tab-btn" data-tab="tab-3">Étude de Marché</button>
+                <button class="tab-btn" data-tab="tab-4">Analyse SWOT</button>
+                <button class="tab-btn" data-tab="tab-5">Stratégie de Marque</button>
+                <button class="tab-btn" data-tab="tab-6">Identité Visuelle</button>
+                <button class="tab-btn" data-tab="tab-7">Stratégie Marketing</button>
+                <button class="tab-btn" data-tab="tab-8">Objectifs SMART</button>
+                <button class="tab-btn" data-tab="tab-9">Production Digitale</button>
+                <button class="tab-btn" data-tab="tab-10">Film de Présentation</button>
+                <button class="tab-btn" data-tab="tab-11">Réseaux Sociaux</button>
+                <button class="tab-btn" data-tab="tab-12">Stratégie CRM</button>
+                <button class="tab-btn" data-tab="tab-13">Conclusion</button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Indicateur de page active -->
+    <div class="page-indicator" id="pageIndicator">Introduction & Sommaire</div>
+    
+    <!-- Contenu principal -->
+    <main class="container">
+        <!-- Onglet 1: Introduction & Sommaire -->
+        <section id="tab-1" class="tab-content active">
+            <h1>DOSSIER DE PROJET : ALUMNI TC 974</h1>
+            <div class="card fade-in">
+                <h2>Développement d'un Réseau Alumni Digital pour le Département TC de l'IUT de Saint-Pierre</h2>
+                <p>Ce projet de développement digital a pour objectif de créer et dynamiser le réseau des anciens étudiants du département Techniques de Commercialisation de l'IUT de Saint-Pierre à La Réunion. Il s'agit d'une initiative stratégique visant à favoriser l'insertion professionnelle et l'entraide intergénérationnelle au sein de la communauté TC.</p>
+                
+                <div class="highlight-box slide-in-left">
+                    <p><strong>Mission :</strong> Créer un réseau alumni structuré, actif et pérenne qui serve d'accélérateur de carrière pour les diplômés TC et de pont entre les promotions.</p>
+                </div>
+                
+                <div class="stats-container">
+                    <div class="stat-item">
+                        <div class="stat-number">200+</div>
+                        <div class="stat-label">Anciens élèves ciblés</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">7</div>
+                        <div class="stat-label">Promotions (depuis 2018)</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">85%</div>
+                        <div class="stat-label">Taux d'insertion professionnelle</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">6</div>
+                        <div class="stat-label">Mois de développement</div>
+                    </div>
+                </div>
+                
+                <h3>Équipe du projet</h3>
+                <div class="research-team">
+                    <img src="images/my-photo.png" alt="Lucas Fontaine" class="team-avatar">
+                    <div class="team-info">
+                        <h4>Lucas FONTAINE</h4>
+                        <p class="team-description">Porteur du projet - Étudiant en BUT TC 3ème année</p>
+                        <p>Ce projet a été réalisé en collaboration avec 9 autres étudiants de la classe pour la phase d'étude de marché, permettant de recueillir les attentes et besoins de la communauté étudiante TC.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="summary-container">
+                <div class="summary-title">SOMMAIRE DÉTAILLÉ DU DOSSIER</div>
+                
+                <div class="summary-section">
+                    <div class="summary-part">PARTIE 1 : CADRAGE STRATÉGIQUE ET DIAGNOSTIC</div>
+                    <div class="summary-subpart">1.1. Contexte et enjeux du réseau Alumni TC 974</div>
+                    <div class="summary-subpart">1.2. Méthodologie de l'étude de marché</div>
+                    <div class="summary-subpart">1.3. Résultats de l'enquête auprès de 32 étudiants TC</div>
+                    <div class="summary-subpart">1.4. Analyse SWOT du projet Alumni TC 974</div>
+                </div>
+                
+                <div class="summary-section">
+                    <div class="summary-part">PARTIE 2 : STRATÉGIE DE MARQUE ET DE CIBLAGE</div>
+                    <div class="summary-subpart">2.1. Définition et segmentation de la cible</div>
+                    <div class="summary-subpart">2.2. Identité de marque et storytelling Alumni TC</div>
+                    <div class="summary-subpart">2.3. Charte graphique et identité visuelle</div>
+                </div>
+                
+                <div class="summary-section">
+                    <div class="summary-part">PARTIE 3 : STRATÉGIE MARKETING ET COMMUNICATION</div>
+                    <div class="summary-subpart">3.1. Marketing mix opérationnel</div>
+                    <div class="summary-subpart">3.2. Objectifs SMART de croissance</div>
+                    <div class="summary-subpart">3.3. Stratégie de communication multicanale</div>
+                    <div class="summary-subpart">3.4. Calendrier éditorial et plan d'action</div>
+                </div>
+                
+                <div class="summary-section">
+                    <div class="summary-part">PARTIE 4 : PRODUCTION DIGITALE ET DÉPLOIEMENT</div>
+                    <div class="summary-subpart">4.1. Conception et développement du site web Alumni TC</div>
+                    <div class="summary-subpart">4.2. Production du film de présentation (47 secondes)</div>
+                    <div class="summary-subpart">4.3. Contenus visuels pour les réseaux sociaux</div>
+                    <div class="summary-subpart">4.4. Stratégie CRM avec HubSpot</div>
+                </div>
+                
+                <div class="summary-section">
+                    <div class="summary-part">CONCLUSION ET PERSPECTIVES</div>
+                    <div class="summary-subpart">• Résultats attendus et indicateurs de succès</div>
+                    <div class="summary-subpart">• Perspectives d'évolution et pérennisation</div>
+                    <div class="summary-subpart">• Apports personnels et compétences développées</div>
+                </div>
+            </div>
+            
+            <div class="tab-navigation">
+                <div></div>
+                <button class="btn next-tab" data-next="tab-2">Contexte & Enjeux <i class="fas fa-arrow-right"></i></button>
+            </div>
+        </section>
+        
+        <!-- Onglet 2: Contexte & Enjeux -->
+        <section id="tab-2" class="tab-content">
+            <h1>Contexte et Enjeux Stratégiques</h1>
+            
+            <div class="card fade-in">
+                <h2>Le département TC de l'IUT de Saint-Pierre</h2>
+                <p>L'Institut Universitaire de Technologie de Saint-Pierre forme depuis 2018 des étudiants en BUT Techniques de Commercialisation qui intègrent progressivement le tissu économique réunionnais, poursuivent leurs études en métropole ou s'orientent vers l'international.</p>
+                
+                <p>Malgré ce potentiel considérable et la qualité reconnue de la formation TC, les liens entre les différentes promotions restent aujourd'hui peu structurés et reposent essentiellement sur des initiatives personnelles isolées, des groupes WhatsApp informels par promotion, ou des contacts ponctuels via les réseaux sociaux généralistes.</p>
+                
+                <div class="highlight-box">
+                    <h3>Problématique identifiée</h3>
+                    <p>Cette situation représente une perte d'opportunités majeure à double titre :</p>
+                    <ul>
+                        <li>Les anciens diplômés ne bénéficient pas d'un réseau professionnel structuré et pérenne</li>
+                        <li>Les étudiants actuels ne peuvent pas capitaliser pleinement sur l'expérience et les parcours inspirants de leurs aînés</li>
+                    </ul>
+                </div>
+                
+                <h3>Contexte économique réunionnais</h3>
+                <p>Dans un contexte économique réunionnais marqué par un marché du travail insulaire spécifique, où les réseaux professionnels jouent un rôle déterminant dans l'insertion et l'évolution de carrière, la création d'un réseau Alumni TC 974 structuré, actif et pérenne devient un enjeu stratégique pour l'ensemble de la communauté TC.</p>
+                
+                <h3>Objectifs stratégiques</h3>
+                <div class="grid-3">
+                    <div class="card">
+                        <h4>Renforcer l'employabilité</h4>
+                        <p>Donner accès à un réseau professionnel territorial actif, solidaire et mobilisable, permettant d'accéder à des opportunités de stages, d'alternances et d'emplois souvent non publiées sur les plateformes classiques.</p>
+                    </div>
+                    <div class="card">
+                        <h4>Valoriser l'image du département TC</h4>
+                        <p>Démontrer concrètement la qualité et la diversité des parcours professionnels des diplômés, contribuant ainsi à l'attractivité de la formation auprès des futurs bacheliers et de leurs familles.</p>
+                    </div>
+                    <div class="card">
+                        <h4>Créer une communauté d'entraide</h4>
+                        <p>Établir une véritable communauté d'entraide et de solidarité intergénérationnelle fondée sur les valeurs communes de la famille TC, où l'esprit de promotion se prolonge bien au-delà des trois années de formation.</p>
+                    </div>
+                </div>
+                
+                <h3>Contexte institutionnel</h3>
+                <p>Ce projet s'inscrit également dans une dynamique institutionnelle plus large portée par l'Université de La Réunion et les politiques nationales de suivi et d'accompagnement des diplômés. Depuis la réforme du BUT (Bachelor Universitaire de Technologie) en 2021, les IUT sont de plus en plus évalués sur leur capacité à assurer le suivi de l'insertion professionnelle de leurs diplômés et à maintenir un lien durable avec leurs anciens étudiants.</p>
+            </div>
+            
+            <div class="tab-navigation">
+                <button class="btn prev-tab" data-prev="tab-1"><i class="fas fa-arrow-left"></i> Introduction & Sommaire</button>
+                <button class="btn next-tab" data-next="tab-3">Étude de Marché <i class="fas fa-arrow-right"></i></button>
+            </div>
+        </section>
+        
+        <!-- Onglet 3: Étude de Marché -->
+        <section id="tab-3" class="tab-content">
+            <h1>Étude de Marché</h1>
+            
+            <div class="card fade-in">
+                <h2>Méthodologie de l'étude</h2>
+                <p>Afin de vérifier l'existence d'un besoin réel pour un tel réseau et de mieux comprendre les attentes précises des futurs utilisateurs, une étude de marché rigoureuse et méthodique a été menée auprès des étudiants actuellement en formation au département TC de l'IUT de Saint-Pierre.</p>
+                
+                <div class="grid-2">
+                    <div>
+                        <h3>Approche méthodologique mixte</h3>
+                        <p>L'étude repose sur une approche méthodologique mixte combinant de manière complémentaire une dimension quantitative et une dimension qualitative.</p>
+                        
+                        <h4>Volet quantitatif</h4>
+                        <p>Questionnaire structuré auto-administré, diffusé via Google Forms auprès de l'ensemble des étudiants TC toutes années confondues (première, deuxième et troisième année).</p>
+                        
+                        <h4>Volet qualitatif</h4>
+                        <p>Analyse approfondie des réponses ouvertes fournies par les répondants pour saisir les motivations profondes, les freins éventuels et les attentes non exprimées explicitement.</p>
+                    </div>
+                    <div>
+                        <h3>Caractéristiques de l'échantillon</h3>
+                        <ul>
+                            <li><strong>Taille :</strong> 32 répondants</li>
+                            <li><strong>Taux de réponse :</strong> Environ un tiers des étudiants TC actuels</li>
+                            <li><strong>Composition :</strong> Étudiants de première, deuxième et troisième année</li>
+                            <li><strong>Période de collecte :</strong> Novembre 2025</li>
+                        </ul>
+                        
+                        <div class="highlight-box">
+                            <h4>Limites méthodologiques</h4>
+                            <p>La taille de l'échantillon reste relativement réduite par rapport à la population totale cible. La représentation des anciens diplômés déjà insérés professionnellement est quasi-nulle dans cet échantillon. Il existe également un possible biais de désirabilité sociale.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <h2>Résultats de l'enquête</h2>
+                
+                <div class="chart-container">
+                    <div class="chart-title">Importance accordée au réseau Alumni pour l'avenir professionnel (n=32)</div>
+                    <div class="chart" id="chartImportance">
+                        <!-- Les barres seront générées par JavaScript -->
+                    </div>
+                </div>
+                
+                <div class="chart-container">
+                    <div class="chart-title">Services souhaités dans le réseau Alumni TC (n=32)</div>
+                    <div class="chart" id="chartServices">
+                        <!-- Les barres seront générées par JavaScript -->
+                    </div>
+                </div>
+                
+                <h3>Analyse des résultats</h3>
+                <p>L'analyse quantitative des réponses révèle d'abord un consensus très fort autour de l'utilité perçue d'un réseau Alumni structuré. <strong>Plus de 85% des répondants</strong> jugent qu'un tel réseau serait 'important' ou 'très important' pour leur avenir professionnel, ce qui valide de manière éclatante l'hypothèse de départ selon laquelle il existe un besoin réel et exprimé.</p>
+                
+                <p>Cette perception positive transcende les années d'études : que les étudiants soient en première année et découvrent à peine le monde professionnel, en deuxième année et cherchent activement un stage, ou en troisième année et préparent leur insertion définitive, tous reconnaissent la valeur stratégique d'un réseau d'anciens bien animé.</p>
+                
+                <h3>Services prioritaires identifiés</h3>
+                <div class="grid-3">
+                    <div class="card">
+                        <h4>1. Opportunités professionnelles</h4>
+                        <p>Accès facilité à des offres de stages ciblées, propositions d'alternance, opportunités d'emploi pour les jeunes diplômés, et missions ponctuelles pour les alumni entrepreneurs.</p>
+                    </div>
+                    <div class="card">
+                        <h4>2. Mise en relation ciblée</h4>
+                        <p>Mise en relation ciblée et personnalisée avec des anciens pertinents, segmentés par secteur d'activité, fonction occupée, ou localisation géographique.</p>
+                    </div>
+                    <div class="card">
+                        <h4>3. Événements networking</h4>
+                        <p>Participation à des événements de networking structurés et réguliers, avec plus de 85% des répondants intéressés par des rencontres physiques.</p>
+                    </div>
+                </div>
+                
+                <h3>Insights qualitatifs</h3>
+                <p>L'analyse qualitative des réponses ouvertes révèle une attente forte d'authenticité et de solidarité. Les étudiants décrivent leur vision idéale comme <em>"un espace où l'on peut vraiment compter les uns sur les autres"</em>, où le partage se fait naturellement.</p>
+                
+                <p>Une préoccupation majeure concerne également la pérennité : plusieurs répondants craignent <em>"un énième groupe mort au bout de deux semaines"</em>. Cette lucidité confirme que le succès dépendra de l'institutionnalisation, de la documentation des processus, et du maintien d'une animation régulière et professionnelle dans la durée.</p>
+                
+                <!-- AJOUT DU BENCHMARK ALUMNI FRANCE -->
+                <h3>Benchmark des réseaux Alumni en France</h3>
+                <p>Une analyse comparative a été menée entre les réseaux alumni français pour identifier les meilleures pratiques :</p>
+                
+                <div class="grid-2">
+                    <div class="card">
+                        <h4>Réseaux Alumni Nationaux (HEC, ESSEC, etc.)</h4>
+                        <ul>
+                            <li><strong>Points forts :</strong> Professionnalisme, événements de haut niveau, mentorat structuré</li>
+                            <li><strong>Limites :</strong> Distance géographique, faible ancrage territorial local</li>
+                            <li><strong>Apprentissage :</strong> Importance d'une plateforme digitale robuste et d'un programme de mentorat formalisé</li>
+                        </ul>
+                    </div>
+                    <div class="card">
+                        <h4>Réseaux Locaux Réunionnais (Pépite Réunion, etc.)</h4>
+                        <ul>
+                            <li><strong>Points forts :</strong> Ancrage territorial fort, convivialité, réseau de proximité</li>
+                            <li><strong>Limites :</strong> Manque de structuration, dépendance aux initiatives bénévoles</li>
+                            <li><strong>Apprentissage :</strong> Valeur des petites réunions régulières pour maintenir l'engagement</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="highlight-box">
+                    <h4>Plus-value d'Alumni TC 974</h4>
+                    <p>Alumni TC 974 se positionne comme <strong>l'alliance du professionnalisme des grands réseaux nationaux et de l'ancrage territorial des réseaux locaux</strong>. Notre valeur ajoutée :</p>
+                    <ul>
+                        <li><strong>Structure professionnelle</strong> inspirée des meilleures pratiques Alumni France</li>
+                        <li><strong>Ancrage réunionnais fort</strong> avec le "974" dans l'identité</li>
+                        <li><strong>Événements réguliers de proximité</strong> (afterworks, petits déjeuners networking)</li>
+                        <li><strong>Communauté soudée</strong> autour des valeurs communes de la formation TC</li>
+                    </ul>
+                </div>
+                <!-- FIN DE L'AJOUT DU BENCHMARK -->
+                
+                <div class="highlight-box">
+                    <h4>Base de données des anciens élèves</h4>
+                    <p>L'étude préliminaire a permis d'identifier et de recenser plus de <strong>200 anciens élèves répartis sur 7 promotions (depuis 2018)</strong>. Voici un exemple pour la promotion TC2 2020-2021 :</p>
+                    <div class="website-preview">
+                        <img src="images/database-example.png" alt="Exemple de base de données" class="website-img">
+                    </div>
+                </div>
+            </div>
+            
+            <div class="tab-navigation">
+                <button class="btn prev-tab" data-prev="tab-2"><i class="fas fa-arrow-left"></i> Contexte & Enjeux</button>
+                <button class="btn next-tab" data-next="tab-4">Analyse SWOT <i class="fas fa-arrow-right"></i></button>
+            </div>
+        </section>
+        
+        <!-- Onglet 4: Analyse SWOT -->
+        <section id="tab-4" class="tab-content">
+            <h1>Analyse SWOT du Projet</h1>
+            
+            <div class="card fade-in">
+                <p>L'analyse SWOT permet d'évaluer la viabilité stratégique du projet en identifiant les atouts internes, les faiblesses à corriger, les opportunités à saisir et les menaces à anticiper.</p>
+                
+                <div class="swot-container">
+                    <div class="swot-quadrant swot-strengths">
+                        <div class="swot-title">
+                            <i class="fas fa-check-circle"></i> FORCES
+                        </div>
+                        <ul>
+                            <li>Attachement émotionnel fort à la marque TC</li>
+                            <li>Soutien institutionnel de l'IUT et du département</li>
+                            <li>Compétences marketing et digitales mobilisables</li>
+                            <li>Ancrage territorial réunionnais différenciant</li>
+                            <li>Équipe motivée et impliquée</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="swot-quadrant swot-weaknesses">
+                        <div class="swot-title">
+                            <i class="fas fa-exclamation-triangle"></i> FAIBLESSES
+                        </div>
+                        <ul>
+                            <li>Absence de données actualisées sur les anciens</li>
+                            <li>Manque de structure juridique formalisée</li>
+                            <li>Ressources financières limitées</li>
+                            <li>Faible visibilité actuelle sur LinkedIn</li>
+                            <li>Dépendance à l'engagement bénévole</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="swot-quadrant swot-opportunities">
+                        <div class="swot-title">
+                            <i class="fas fa-bullseye"></i> OPPORTUNITÉS
+                        </div>
+                        <ul>
+                            <li>Valorisation des alumni dans l'enseignement supérieur</li>
+                            <li>Outils numériques gratuits accessibles (HubSpot, LinkedIn)</li>
+                            <li>Potentiel de partenariats avec le tissu économique local</li>
+                            <li>Amélioration mesurable de l'insertion professionnelle</li>
+                            <li>Croissance du marché des réseaux professionnels digitaux</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="swot-quadrant swot-threats">
+                        <div class="swot-title">
+                            <i class="fas fa-shield-alt"></i> MENACES
+                        </div>
+                        <ul>
+                            <li>Risque de désengagement et d'essoufflement</li>
+                            <li>Concurrence de groupes informels existants</li>
+                            <li>Difficulté du maintien après départ de la promo initiatrice</li>
+                            <li>Contraintes RGPD et protection des données</li>
+                            <li>Évolution rapide des usages numériques</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="highlight-box">
+                    <h3>Interprétation stratégique</h3>
+                    <p>Cette analyse révèle que le projet dispose d'atouts solides et d'un contexte favorable. Les faiblesses sont surmontables par une organisation rigoureuse. Les menaces devront être anticipées dès la conception en intégrant des mécanismes d'animation continue et de transmission intergénérationnelle.</p>
+                    
+                    <p>La stratégie doit s'appuyer sur les forces internes pour exploiter les opportunités externes, tout en mettant en place des garde-fous pour limiter l'impact des menaces et compenser les faiblesses.</p>
+                </div>
+                
+                <div class="website-preview">
+                    <img src="images/swot-analysis.png" alt="Analyse SWOT du projet Alumni TC 974" class="website-img">
+                </div>
+            </div>
+            
+            <div class="tab-navigation">
+                <button class="btn prev-tab" data-prev="tab-3"><i class="fas fa-arrow-left"></i> Étude de Marché</button>
+                <button class="btn next-tab" data-next="tab-5">Stratégie de Marque <i class="fas fa-arrow-right"></i></button>
+            </div>
+        </section>
+        
+        <!-- Onglet 5: Stratégie de Marque -->
+        <section id="tab-5" class="tab-content">
+            <h1>Stratégie de Marque</h1>
+            
+            <div class="card fade-in">
+                <h2>Positionnement d'Alumni TC 974</h2>
+                <p>L'identité de marque Alumni TC 974 repose sur trois piliers fondamentaux interdépendants qui doivent être cohérents entre eux pour créer une identité forte, distinctive et mémorable capable de fédérer durablement la communauté.</p>
+                
+                <div class="grid-3">
+                    <div class="card">
+                        <h3>Mission</h3>
+                        <p>Créer et animer un réseau alumni structuré et pérenne pour les diplômés TC de La Réunion, facilitant l'insertion professionnelle, le développement de carrière et l'entraide intergénérationnelle.</p>
+                    </div>
+                    <div class="card">
+                        <h3>Vision</h3>
+                        <p><strong>Devenir LE réseau professionnel de référence pour les TC réunionnais</strong></p>
+                        <p>À horizon trois ans : être reconnu et sollicité par les entreprises locales comme un vivier de talents qualifiés et pré-filtrés, et perçu par les étudiants et jeunes diplômés TC comme un accélérateur de carrière indispensable.</p>
+                    </div>
+                    <div class="card">
+                        <h3>Valeurs</h3>
+                        <ul>
+                            <li><strong>Entraide et Solidarité</strong> inter-promotions</li>
+                            <li><strong>Excellence</strong> et valorisation du diplôme TC</li>
+                            <li><strong>Convivialité</strong> et esprit famille TC</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <h2>Segmentation de la cible</h2>
+                
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Segment</th>
+                            <th>Caractéristiques</th>
+                            <th>Besoins principaux</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Étudiants actuels</strong></td>
+                            <td>18-22 ans, en formation TC</td>
+                            <td>Stages, conseils d'orientation, modèles inspirants</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Jeunes diplômés</strong> (0-3 ans)</td>
+                            <td>22-25 ans, début de carrière</td>
+                            <td>Premier emploi, évolution, réseau professionnel</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Alumni confirmés</strong> (3-10 ans)</td>
+                            <td>25-35 ans, cadres ou experts</td>
+                            <td>Recrutement, mentorat, développement d'affaires</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Alumni seniors</strong> (+10 ans)</td>
+                            <td>35+ ans, dirigeants ou influenceurs</td>
+                            <td>Légitimité, rayonnement, transmission</td>
+                        </tr>
+                    </tbody>
+                </table>
+                
+                <h3>Personas</h3>
+                <div class="grid-3">
+                    <div class="persona-card">
+                        <div class="persona-header">
+                            <div class="persona-avatar">M</div>
+                            <div>
+                                <div class="persona-name">Marie, 24 ans</div>
+                                <div class="persona-role">Jeune diplômée TC promotion 2024</div>
+                            </div>
+                        </div>
+                        <p>Recherche activement son premier emploi stable après six mois d'alternance. Souhaite bénéficier de conseils concrets de carrière, accéder à des offres d'emploi exclusives non publiées sur les jobboards classiques, et être mise en relation avec des alumni travaillant dans le secteur du marketing digital.</p>
+                    </div>
+                    
+                    <div class="persona-card">
+                        <div class="persona-header">
+                            <div class="persona-avatar">T</div>
+                            <div>
+                                <div class="persona-name">Thomas, 28 ans</div>
+                                <div class="persona-role">Alumni TC promotion 2020, Chef de produit</div>
+                            </div>
+                        </div>
+                        <p>Souhaite recruter un alternant TC de confiance pour son équipe, partager son expertise en mentorat auprès des plus jeunes pour "rendre" ce qu'il a reçu à l'époque, et élargir son réseau professionnel local pour identifier de futures opportunités business.</p>
+                    </div>
+                    
+                    <div class="persona-card">
+                        <div class="persona-header">
+                            <div class="persona-avatar">S</div>
+                            <div>
+                                <div class="persona-name">Sophie, 21 ans</div>
+                                <div class="persona-role">Étudiante TC 2ème année</div>
+                            </div>
+                        </div>
+                        <p>En pleine recherche de stage de fin d'année. Cherche désespérément un stage pertinent correspondant à ses aspirations professionnelles, veut pouvoir questionner des anciens sur leurs parcours réels pour affiner ses propres choix d'orientation, et a besoin de mentors accessibles et bienveillants.</p>
+                    </div>
+                </div>
+                
+                <h2>Positionnement sur le marché</h2>
+                <p>Alumni TC 974 se positionne comme <strong>l'unique réseau alumni officiel, digital et gratuit</strong> dédié spécifiquement aux diplômés TC de La Réunion. Contrairement aux groupes informels sur les réseaux sociaux, il offre une structure professionnelle, des services à valeur ajoutée et une légitimité institutionnelle.</p>
+            </div>
+            
+            <div class="tab-navigation">
+                <button class="btn prev-tab" data-prev="tab-4"><i class="fas fa-arrow-left"></i> Analyse SWOT</button>
+                <button class="btn next-tab" data-next="tab-6">Identité Visuelle <i class="fas fa-arrow-right"></i></button>
+            </div>
+        </section>
+        
+        <!-- Onglet 6: Identité Visuelle -->
+        <section id="tab-6" class="tab-content">
+            <h1>Identité Visuelle</h1>
+            
+            <div class="card fade-in">
+                <h2>Charte Graphique Alumni TC 974</h2>
+                <p>L'identité visuelle constitue la traduction graphique et esthétique de l'identité de marque, rendant visible et tangible les valeurs, la personnalité et le positionnement d'Alumni TC 974.</p>
+                
+                <div class="identity-showcase">
+                    <div class="logo-display">
+                        <h3>Logo Principal</h3>
+                        <img src="images/logo-alumni.png" alt="Logo Alumni TC 974" class="logo-large">
+                        <p>Le logo Alumni TC 974 se décline en deux versions distinctes pour une adaptation optimale :</p>
+                        <ul>
+                            <li><strong>Version Noir et Blanc</strong> : Pour l'identité imprimée et les supports officiels, garantissant une élégance maximale et une parfaite lisibilité sur tous les supports.</li>
+                            <li><strong>Version Couleur</strong> : Pour le site web et les supports digitaux, utilisant la charte couleur complète (#1A365D / #3182CE) pour une attractivité optimale.</li>
+                        </ul>
+                        <p>Le design représente les lettres T et C entrelacées de manière élégante et moderne, symbolisant graphiquement la connexion et le lien indissoluble entre les générations successives d'étudiants. Le '974' intégré explicitement dans le nom constitue une affirmation identitaire forte et revendiquée de notre ancrage réunionnais spécifique.</p>
+                    </div>
+                    
+                    <div>
+                        <h3>Palette de Couleurs</h3>
+                        <div class="color-palette">
+                            <div class="color-item color-primary">
+                                <span>Bleu Marine</span>
+                                <span>#1A365D</span>
+                            </div>
+                            <div class="color-item color-accent">
+                                <span>Bleu Clair</span>
+                                <span>#3182CE</span>
+                            </div>
+                        </div>
+                        <p>La palette de couleurs Alumni TC 974 s'articule autour de deux couleurs principales soigneusement choisies pour leur symbolique et leur complémentarité.</p>
+                        <ul>
+                            <li><strong>Bleu marine (#1A365D)</strong> : Professionnalisme, confiance, fiabilité et ancrage dans l'IUT. Cette couleur est utilisée pour les éléments principaux de navigation et les titres.</li>
+                            <li><strong>Bleu clair (#3182CE)</strong> : Modernité, accessibilité, optimisme et énergie positive. Utilisée pour les accents, les boutons d'action et les éléments interactifs.</li>
+                        </ul>
+                        
+                        <!-- AJOUT DE LA JUSTIFICATION DE LA CHARTE GRAPHIQUE -->
+                        <div class="highlight-box">
+                            <h4>Justification des choix colorimétriques</h4>
+                            <p>La palette de couleurs a été soigneusement réfléchie pour traduire l'identité et les valeurs du réseau :</p>
+                            
+                            <div class="grid-2">
+                                <div>
+                                    <h4>Choix du bleu (#1A365D / #3182CE)</h4>
+                                    <p>Le <strong>bleu</strong>, inspiré du logo de <strong>l'IUT</strong>, a été préféré au rouge du département TC pour plusieurs raisons :</p>
+                                    <ul>
+                                        <li><strong>Ouverture et innovation :</strong> Le bleu symbolise l'ouverture d'esprit, l'innovation et la modernité, valeurs essentielles pour un réseau tourné vers l'avenir</li>
+                                        <li><strong>Appartenance académique :</strong> Il affirme notre ancrage dans l'institution IUT et notre appartenance au réseau académique élargi</li>
+                                        <li><strong>Professionnalisme :</strong> Le bleu marine (#1A365D) évoque le sérieux, la confiance et l'expertise, essentiels pour un réseau professionnel</li>
+                                        <li><strong>Distinction :</strong> Il permet de se distinguer d'une identité purement départementale et d'affirmer notre ambition territoriale élargie</li>
+                                    </ul>
+                                </div>
+                                <div>
+                                    <h4>Alternative envisagée : le rouge départemental</h4>
+                                    <p>Le rouge du logo du département TC aurait pu être utilisé pour marquer la continuité, mais ce choix présentait des limites :</p>
+                                    <ul>
+                                        <li><strong>Connotation trop restrictive :</strong> Uniquement associé au département, limitant notre ambition à l'échelle réunionnaise</li>
+                                        <li><strong>Visibilité réduite :</strong> Moins distinctif dans l'écosystème digital saturé</li>
+                                        <li><strong>Symbolique limitée :</strong> Ne traduisait pas pleinement les valeurs d'ouverture et d'innovation</li>
+                                    </ul>
+                                    <p>Le choix du bleu IUT représente ainsi <strong>un équilibre stratégique entre héritage et ambition, entre ancrage institutionnel et ouverture territoriale</strong>.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- FIN DE L'AJOUT -->
+                        
+                        <h3>Typographie</h3>
+                        <p>La typographie <strong>Raleway</strong> a été sélectionnée comme police de caractères unique pour l'ensemble de notre communication, déclinée en deux graisses complémentaires :</p>
+                        <ul>
+                            <li><strong>Raleway Bold (700-800)</strong> : Structure les titres avec impact et modernité</li>
+                            <li><strong>Raleway Regular (400-500)</strong> : Offre une lecture fluide et professionnelle sur de longs paragraphes</li>
+                        </ul>
+                        <p>Cette cohérence typographique garantit une harmonie visuelle parfaite entre tous les supports de communication.</p>
+                    </div>
+                </div>
+                
+                <div class="gallery">
+                    <div class="gallery-item">
+                        <img src="images/charte-intro.png" alt="Vue d'ensemble de la charte graphique" class="gallery-img">
+                        <div class="gallery-caption">Vue d'ensemble de la charte graphique</div>
+                    </div>
+                    <div class="gallery-item">
+                        <img src="images/typography.png" alt="Typographies Raleway" class="gallery-img">
+                        <div class="gallery-caption">Typographies Raleway Bold et Regular</div>
+                    </div>
+                    <div class="gallery-item">
+                        <img src="images/brand-universe.png" alt="Univers de marque" class="gallery-img">
+                        <div class="gallery-caption">Univers de marque et positionnement</div>
+                    </div>
+                    <div class="gallery-item">
+                        <img src="images/logo-iut.jpg" alt="Logo IUT de La Réunion" class="gallery-img">
+                        <div class="gallery-caption">Logo partenaire : IUT de La Réunion</div>
+                    </div>
+                </div>
+                
+                <div class="highlight-box">
+                    <h3>Cohérence visuelle garantie</h3>
+                    <p>L'ensemble des éléments graphiques définis dans cette charte garantit une cohérence parfaite sur tous les supports de communication digitaux et print. Cette harmonie visuelle renforce la reconnaissance de la marque et crédibilise l'ensemble des communications du réseau. La déclinaison noir et blanc du logo pour l'identité imprimée assure une élégance maximale tandis que la version couleur optimise l'attractivité digitale.</p>
+                </div>
+            </div>
+            
+            <div class="tab-navigation">
+                <button class="btn prev-tab" data-prev="tab-5"><i class="fas fa-arrow-left"></i> Stratégie de Marque</button>
+                <button class="btn next-tab" data-next="tab-7">Stratégie Marketing <i class="fas fa-arrow-right"></i></button>
+            </div>
+        </section>
+        
+        <!-- Onglet 7: Stratégie Marketing -->
+        <section id="tab-7" class="tab-content">
+            <h1>Stratégie Marketing</h1>
+            
+            <div class="card fade-in">
+                <h2>Marketing Mix Opérationnel</h2>
+                <p>Le marketing mix du réseau Alumni TC 974 s'articule autour des sept P adaptés spécifiquement aux services digitaux et aux organisations à but non lucratif.</p>
+                
+                <div class="grid-3">
+                    <div class="card">
+                        <h4>Produit</h4>
+                        <p>Écosystème complet comprenant site web, annuaire structuré, plateforme d'offres d'emploi exclusives, événements networking, service de mentorat et ressources professionnelles.</p>
+                    </div>
+                    <div class="card">
+                        <h4>Prix</h4>
+                        <p>Adhésion gratuite pour maximiser le taux d'inscription. Modèle économique reposant sur le mécénat d'entreprises partenaires et le soutien institutionnel de l'IUT.</p>
+                    </div>
+                    <div class="card">
+                        <h4>Place</h4>
+                        <p>Présence digitale omnicanale (site web, réseaux sociaux), présence physique lors des événements, et présence institutionnelle symbolique à travers l'adossement officiel au département TC.</p>
+                    </div>
+                    <div class="card">
+                        <h4>Promotion</h4>
+                        <p>Stratégie de communication multicanale : LinkedIn pour les professionnels, Instagram pour l'engagement communautaire, newsletters automatisées, bouche-à-oreille amplifié lors des événements.</p>
+                    </div>
+                    <div class="card">
+                        <h4>Personnes</h4>
+                        <p>Équipe d'animation étudiante, enseignants référents du département TC, alumni ambassadeurs volontaires mobilisés ponctuellement.</p>
+                    </div>
+                    <div class="card">
+                        <h4>Processus</h4>
+                        <p>Inscription simplifiée en trois clics, validation manuelle sous 24h, onboarding automatisé par email avec tutoriel vidéo de prise en main.</p>
+                    </div>
+                    <div class="card">
+                        <h4>Preuve physique</h4>
+                        <p>Qualité esthétique du site web, design professionnel et cohérent de tous les supports, organisation soignée des événements physiques créant une expérience mémorable.</p>
+                    </div>
+                </div>
+                
+                <h2>Stratégie de Communication Multicanale</h2>
+                <p>La stratégie de communication d'Alumni TC 974 repose sur trois axes complémentaires visant à maximiser simultanément la visibilité, l'engagement authentique et la conversion en membres actifs.</p>
+                
+                <div class="grid-3">
+                    <div class="card">
+                        <h4>Communication Institutionnelle</h4>
+                        <p><strong>Ton :</strong> Formel, factuel, professionnel<br>
+                        <strong>Canaux :</strong> Site web officiel IUT, newsletters institutionnelles<br>
+                        <strong>Cible :</strong> Entreprises partenaires, institutionnels locaux, anciens confirmés</p>
+                    </div>
+                    <div class="card">
+                        <h4>Communication Relationnelle</h4>
+                        <p><strong>Ton :</strong> Accessible, chaleureux, authentique<br>
+                        <strong>Canaux :</strong> Instagram, newsletters personnalisées<br>
+                        <strong>Cible :</strong> Jeunes diplômés, étudiants actuels</p>
+                    </div>
+                    <div class="card">
+                        <h4>Communication Professionnelle</h4>
+                        <p><strong>Ton :</strong> Expert, factuel, analytique<br>
+                        <strong>Canaux :</strong> LinkedIn, articles de fond<br>
+                        <strong>Cible :</strong> Alumni expérimentés, recruteurs, décideurs</p>
+                    </div>
+                </div>
+                
+                <h3>Calendrier Éditorial</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Canal</th>
+                            <th>Fréquence</th>
+                            <th>Type de contenu</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>LinkedIn</strong></td>
+                            <td>2 posts/semaine</td>
+                            <td>Articles professionnels, offres d'emploi, analyses sectorielles</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Instagram</strong></td>
+                            <td>3 posts/semaine + stories quotidiennes</td>
+                            <td>Témoignages, coulisses, contenus interactifs, annonces événements</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Newsletter</strong></td>
+                            <td>1 fois/mois</td>
+                            <td>Actualités du réseau, offres exclusives, événements à venir</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Site web</strong></td>
+                            <td>Mise à jour continue</td>
+                            <td>Annuaires, offres d'emploi, actualités, ressources</td>
+                        </tr>
+                    </tbody>
+                </table>
+                
+                <!-- AJOUT DE LA STRATÉGIE DES PETITES RÉUNIONS -->
+                <h3>Stratégie des Événements et Petites Réunions</h3>
+                <p>L'animation du réseau repose sur un programme régulier d'événements conçus pour favoriser les rencontres authentiques et le développement du réseau professionnel local :</p>
+
+                <div class="grid-3">
+                    <div class="card">
+                        <h4>Afterworks Mensuels</h4>
+                        <p><strong>Fréquence :</strong> 1 fois par mois<br>
+                        <strong>Format :</strong> 2-3 heures en fin de journée<br>
+                        <strong>Objectif :</strong> Networking informel, retrouvailles entre promotions<br>
+                        <strong>Exemple :</strong> Afterwork Networking #12 au Sunset Bar (24 inscrits)</p>
+                    </div>
+                    <div class="card">
+                        <h4>Job Dating Trimestriels</h4>
+                        <p><strong>Fréquence :</strong> 1 fois par trimestre<br>
+                        <strong>Format :</strong> Journée de recrutement avec entreprises partenaires<br>
+                        <strong>Objectif :</strong> Faciliter l'insertion professionnelle des jeunes diplômés<br>
+                        <strong>Exemple :</strong> Job Dating Spécial TC avec 15 entreprises (68 inscrits)</p>
+                    </div>
+                    <div class="card">
+                        <h4>Ateliers Thématiques</h4>
+                        <p><strong>Fréquence :</strong> 1 fois par mois<br>
+                        <strong>Format :</strong> Formation pratique en petits groupes<br>
+                        <strong>Objectif :</strong> Développement de compétences professionnelles<br>
+                        <strong>Exemple :</strong> Formation HubSpot CRM (12/20 places)</p>
+                    </div>
+                </div>
+
+                <div class="highlight-box">
+                    <h4>Importance stratégique des petites réunions</h4>
+                    <p>Contrairement aux grands événements annuels, les <strong>petites réunions régulières</strong> sont essentielles pour :</p>
+                    <ul>
+                        <li><strong>Maintenir l'engagement continu</strong> des membres entre les grands événements</li>
+                        <li><strong>Favoriser des rencontres authentiques</strong> dans un cadre convivial et décontracté</li>
+                        <li><strong>Créer un sentiment d'appartenance</strong> à une communauté professionnelle active</li>
+                        <li><strong>Permettre des échanges approfondis</strong> impossibles lors de grands rassemblements</li>
+                        <li><strong>Adapter l'offre aux besoins spécifiques</strong> de sous-groupes (par promotion, secteur, etc.)</li>
+                    </ul>
+                    <p>Ces événements réguliers constituent <strong>le cœur battant du réseau</strong> et garantissent sa pérennité dans le temps.</p>
+                </div>
+                <!-- FIN DE L'AJOUT -->
+                
+                <h3>Répartition des types de contenu</h3>
+                <div class="chart-container">
+                    <div class="chart-title">Répartition des types de contenu sur les réseaux sociaux</div>
+                    <div class="chart" id="chartContentTypes">
+                        <!-- Les barres seront générées par JavaScript -->
+                    </div>
+                </div>
+            </div>
+            
+            <div class="tab-navigation">
+                <button class="btn prev-tab" data-prev="tab-6"><i class="fas fa-arrow-left"></i> Identité Visuelle</button>
+                <button class="btn next-tab" data-next="tab-8">Objectifs SMART <i class="fas fa-arrow-right"></i></button>
+            </div>
+        </section>
+        
+        <!-- Onglet 8: Objectifs SMART -->
+        <section id="tab-8" class="tab-content">
+            <h1>Objectifs SMART</h1>
+            
+            <div class="card fade-in">
+                <h2>Objectifs Stratégiques du Réseau</h2>
+                <p>Les objectifs stratégiques du réseau Alumni TC 974 pour les trois prochaines années sont formalisés selon la méthode SMART (Spécifiques, Mesurables, Atteignables, Réalistes, Temporellement définis) pour garantir leur opérationnalisation rigoureuse et leur suivi quantitatif.</p>
+                
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Objectif</th>
+                            <th>Indicateur</th>
+                            <th>Cible</th>
+                            <th>Échéance</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Croissance de la base de membres</strong></td>
+                            <td>Nombre d'inscriptions validées dans HubSpot CRM</td>
+                            <td>200+ anciens inscrits</td>
+                            <td>6 mois après lancement</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Engagement sur les réseaux sociaux</strong></td>
+                            <td>Taux d'engagement moyen (likes + commentaires + partages) / abonnés</td>
+                            <td>3% minimum</td>
+                            <td>12 mois</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Trafic qualifié sur le site web</strong></td>
+                            <td>Visiteurs uniques mensuels (Google Analytics)</td>
+                            <td>500 visiteurs/mois</td>
+                            <td>6 mois après lancement</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Événements networking</strong></td>
+                            <td>Nombre d'événements organisés et taux de participation</td>
+                            <td>2 afterworks + 1 job dating annuel</td>
+                            <td>12 mois</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Opportunités professionnelles partagées</strong></td>
+                            <td>Nombre d'offres d'emploi/stage/alternance diffusées</td>
+                            <td>30 offres exclusives</td>
+                            <td>12 mois</td>
+                        </tr>
+                    </tbody>
+                </table>
+                
+                <h3>Plan d'Action sur 3 Ans</h3>
+                
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <div class="timeline-content">
+                            <div class="timeline-date">Année 1 (2026)</div>
+                            <h4>Lancement et Construction</h4>
+                            <ul>
+                                <li>Lancement officiel du site et des réseaux sociaux</li>
+                                <li>Campagne intensive de recrutement des 200 premiers membres</li>
+                                <li>Organisation des deux premiers afterworks tests</li>
+                                <li>Paramétrage complet de HubSpot CRM avec automatisations</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div class="timeline-item">
+                        <div class="timeline-content">
+                            <div class="timeline-date">Année 2 (2027)</div>
+                            <h4>Consolidation et Optimisation</h4>
+                            <ul>
+                                <li>Analyse approfondie des données de la première année</li>
+                                <li>Développement de nouvelles fonctionnalités sur le site</li>
+                                <li>Augmentation de la fréquence des événements</li>
+                                <li>Lancement d'un programme de mentorat structuré</li>
+                                <li>Recherche de partenariats avec 3-5 entreprises majeures</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div class="timeline-item">
+                        <div class="timeline-content">
+                            <div class="timeline-date">Année 3 (2028)</div>
+                            <h4>Autonomisation et Pérennisation</h4>
+                            <ul>
+                                <li>Création d'une association loi 1901</li>
+                                <li>Élection d'un bureau directeur mixte (anciens et étudiants)</li>
+                                <li>Mise en place d'une cotisation symbolique volontaire</li>
+                                <li>Documentation exhaustive des processus pour transmission</li>
+                                <li>Développement d'une application mobile native</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="highlight-box">
+                    <h3>Indicateurs de Suivi et Évaluation</h3>
+                    <p>Pour chaque objectif SMART, des indicateurs clés de performance (KPI) ont été définis afin de permettre un suivi régulier et une évaluation objective des résultats. Des tableaux de bord seront mis en place dans HubSpot CRM et Google Analytics pour visualiser en temps réel l'avancement vers les objectifs fixés.</p>
+                </div>
+            </div>
+            
+            <div class="tab-navigation">
+                <button class="btn prev-tab" data-prev="tab-7"><i class="fas fa-arrow-left"></i> Stratégie Marketing</button>
+                <button class="btn next-tab" data-next="tab-9">Production Digitale <i class="fas fa-arrow-right"></i></button>
+            </div>
+        </section>
+        
+        <!-- Onglet 9: Production Digitale -->
+        <section id="tab-9" class="tab-content">
+            <h1>Production Digitale</h1>
+            
+            <div class="card fade-in">
+                <h2>Site Web Alumni TC 974</h2>
+                <p>Le site web Alumni TC 974 constitue la pierre angulaire digitale du dispositif, servant simultanément de vitrine institutionnelle, de plateforme fonctionnelle d'annuaire, de hub informationnel centralisé, et de porte d'entrée privilégiée vers l'ensemble des services du réseau.</p>
+                
+                <div class="highlight-box">
+                    <h3><i class="fas fa-external-link-alt"></i> Accès au site en ligne</h3>
+                    <p>Le site est entièrement fonctionnel et accessible via GitHub Pages :</p>
+                    <a href="https://htmlpreview.github.io/?https://raw.githubusercontent.com/Lucas26999/alumni-tc-974/refs/heads/main/alumni-site/contact.html" class="btn" target="_blank">
+                        <i class="fas fa-globe"></i> Visiter le site Alumni TC 974
+                    </a>
+                    <p style="margin-top: 10px; font-size: 0.9rem;"><em>Note : Le site présente 6 promotions récentes sur 7 au total (depuis 2018).</em></p>
+                </div>
+                
+                <div class="website-preview">
+                    <img src="images/site-homepage.png" alt="Page d'accueil du site web Alumni TC 974" class="website-img">
+                </div>
+                
+                <h3>Arborescence du site</h3>
+                <div class="grid-3">
+                    <div class="card">
+                        <h4>Accueil (index.html)</h4>
+                        <p>Présentation synthétique du réseau, chiffres clés (200+ alumni, 7 promotions, 85% insertion, 30 mentors), appel à l'action d'inscription, témoignages inspirants, mise en avant des prochains événements.</p>
+                        <p><strong>Structure :</strong> Bloc héro → Indicateurs clés → Promotions en avant → Témoignages → Services → CTA final.</p>
+                    </div>
+                    <div class="card">
+                        <h4>À Propos (about.html)</h4>
+                        <p>Histoire et mission du réseau, équipe d'animation, valeurs fondamentales, timeline des étapes clés, chiffres du réseau, partenaires institutionnels.</p>
+                        <p><strong>Structure :</strong> Introduction → Notre histoire → Raison d'être → Chiffres clés → Notre équipe → Timeline → CTA.</p>
+                    </div>
+                    <div class="card">
+                        <h4>Promotions (promotions.html)</h4>
+                        <p>Liste chronologique des promotions diplômées (6 promotions récentes affichées sur 7 au total) avec statistiques d'insertion, photos de groupe, accès aux profils des membres.</p>
+                    </div>
+                    <div class="card">
+                        <h4>Événements (events.html)</h4>
+                        <p>Calendrier complet des afterworks, job dating, conférences et ateliers à venir avec système d'inscription en ligne intégré.</p>
+                    </div>
+                    <div class="card">
+                        <h4>Annuaire (directory.html)</h4>
+                        <p>Recherche filtrée et multi-critères d'anciens (promotion, secteur, fonction, localisation), accessible exclusivement aux membres connectés. Simulation d'une base de 200+ alumni avec pagination.</p>
+                        <p><strong>Structure :</strong> Titre + contexte → Filtres (promotion, groupe, recherche) → Indicateurs → Fiches alumni → Pagination.</p>
+                    </div>
+                    <div class="card">
+                        <h4>Contact (contact.html)</h4>
+                        <p>Formulaire de prise de contact avec sujets détaillés, coordonnées de l'équipe d'animation, adresse physique du département TC à l'IUT, FAQ complète.</p>
+                        <p><strong>Structure :</strong> Introduction → Formulaire → Infos pratiques → FAQ → CTA final.</p>
+                    </div>
+                </div>
+                
+                <h3>Description détaillée des pages principales</h3>
+                
+                <div class="highlight-box">
+                    <h4>Page d'accueil (index.html)</h4>
+                    <p>Sur la page d'accueil, j'ai voulu poser tout de suite l'identité du réseau, sa promesse et ses preuves de crédibilité. J'ai structuré la page en blocs très lisibles : héro, focus promotions, témoignages, services, puis un appel à l'action final vers l'inscription ou le contact.</p>
+                    <p><strong>Détail de mes choix :</strong></p>
+                    <ul>
+                        <li><strong>Bloc héro :</strong> Annonce clairement "Réseau des Alumni TC" avec un texte qui explique le bénéfice (connexion, échange, réseau professionnel à La Réunion et au-delà) et deux boutons "Rejoindre le réseau" et "Découvrir les promotions".</li>
+                        <li><strong>Indicateurs clés :</strong> 200+ alumni, 7 promotions, 85% insertion, 30 mentors pour donner de la légitimité au réseau et rassurer un visiteur.</li>
+                        <li><strong>Bloc "Les Promotions TC" :</strong> Mise en avant de quelques promotions (2018-2019, 2020-2021, 2024-2025) avec un mini descriptif narratif et un CTA "Voir les alumni / les étudiants", plus un lien pour voir toutes les promotions.</li>
+                        <li><strong>Bloc "Témoignages" :</strong> Utilisation de témoignages fictifs mais réalistes (Anaïs, Yannis, Madlyne) pour montrer comment le réseau aide concrètement (stage, emploi, mentorat, networking).</li>
+                        <li><strong>Bloc "Nos services" :</strong> Listing des grands piliers (réseau, mentorat, opportunités carrière, événements, veille, partenariats) avec une structure carte + icône + titre + texte court.</li>
+                        <li><strong>Dernier bloc "Prêt à rejoindre la communauté ?" :</strong> Terminaison par un CTA bien visible vers la création de profil et le contact, pour transformer un visiteur intéressé en membre.</li>
+                    </ul>
+                </div>
+                
+                <div class="highlight-box">
+                    <h4>Page À propos (about.html)</h4>
+                    <p>Sur la page À propos, j'ai voulu approfondir l'identité du réseau, sa mission, ses valeurs et son historique. L'objectif était de montrer que le projet est structuré, sérieux et qu'il s'inscrit dans la durée.</p>
+                    <p><strong>Organisation précise :</strong></p>
+                    <ul>
+                        <li><strong>Introduction :</strong> Titre "À propos du réseau Alumni TC" avec un sous-texte qui annonce "histoire, mission, valeurs".</li>
+                        <li><strong>"Notre histoire" :</strong> Explication de la naissance en 2020, le contexte (importance des réseaux pro), l'initiative des anciens, et la croissance vers 200+ alumni sur 7 promotions.</li>
+                        <li><strong>"Notre raison d'être" :</strong> Découpage en mission, vision, valeurs, avec des icônes pour chaque concept.</li>
+                        <li><strong>"Notre réseau en chiffres" :</strong> Réutilisation des mêmes KPI (200+ alumni, 7 promotions, 85% insertion, 30 mentors) pour ancrer les données clés.</li>
+                        <li><strong>"Notre équipe" :</strong> Board fictif (Anaïs, Madlyne, Yannis, Samy) avec rôle, promotion et un mini descriptif, plus des icônes LinkedIn/mail.</li>
+                        <li><strong>"Notre histoire en dates" :</strong> Timeline des grandes étapes (2018 première promo, 2020 création du réseau, 2021 premier événement, 2022 mentorat, 2023 100 membres, 2024 plateforme digitale).</li>
+                        <li><strong>Bloc final "Rejoignez notre communauté" :</strong> CTA double (Devenir membre / Nous contacter) pour ramener vers l'action.</li>
+                    </ul>
+                </div>
+                
+                <div class="highlight-box">
+                    <h4>Page Annuaire (directory.html)</h4>
+                    <p>La page Annuaire est la partie la plus "fonctionnelle" du site : simulation d'un vrai outil de recherche d'alumni avec filtres, pagination et fiches. L'objectif est de montrer comment on peut retrouver facilement un ancien par promotion, groupe ou nom.</p>
+                    <p><strong>Structure et détails :</strong></p>
+                    <ul>
+                        <li><strong>Titre + contexte :</strong> "Annuaire des Alumni TC" + phrase qui pose le contexte ("Retrouvez et connectez-vous avec les anciens… communauté de plus de 200 diplômés").</li>
+                        <li><strong>Filtres en haut :</strong> Sélecteur "Promotion" (toutes les promotions, puis années 2018-2019 jusqu'à 2024-2025), sélecteur "Groupe" (TC1, TC2, TC3), champ de recherche textuelle avec icône de loupe.</li>
+                        <li><strong>Indicateurs :</strong> "200+ alumni au total", pagination simulée pour donner l'impression d'une base conséquente.</li>
+                        <li><strong>Liste des fiches :</strong> Chaque alumni présenté avec initiales, nom complet, promotion, email, et deux liens "Contacter" (mailto) et "Profil".</li>
+                    </ul>
+                </div>
+                
+                <div class="highlight-box">
+                    <h4>Page Contact (contact.html)</h4>
+                    <p>Sur la page Contact, création d'un point central pour toute prise de contact, avec plusieurs niveaux de réponse : formulaire, infos pratiques, FAQ. La structure suit un chemin logique : introduction → formulaire → infos → aide → appel à l'action.</p>
+                    <p><strong>Points clés :</strong></p>
+                    <ul>
+                        <li><strong>Formulaire :</strong> Orientation avec champ "Sujet" très détaillé (adhésion, mentorat, partenariat, offres d'emploi, événement, etc.) et champs obligatoires essentiels + RGPD.</li>
+                        <li><strong>Infos pratiques :</strong> Adresse de l'IUT, téléphone, email officiel et réseaux sociaux pour rassurer.</li>
+                        <li><strong>FAQ :</strong> Réduction de la charge du formulaire en répondant déjà aux questions fréquentes (adhésion, gratuité, devenir mentor, offres d'emploi).</li>
+                        <li><strong>Bloc final :</strong> Redirection vers "Créer un profil" ou "Explorer l'annuaire" pour garder le visiteur dans l'écosystème.</li>
+                    </ul>
+                </div>
+                
+                <h3>Caractéristiques techniques</h3>
+                <div class="crm-features">
+                    <div class="crm-feature">
+                        <h4><i class="fas fa-mobile-alt"></i> Responsive Design</h4>
+                        <p>Site entièrement responsive et mobile-first, s'adaptant automatiquement aux smartphones, tablettes et ordinateurs. Plus de 70% des consultations web se font désormais sur mobile.</p>
+                    </div>
+                    <div class="crm-feature">
+                        <h4><i class="fas fa-palette"></i> Design cohérent</h4>
+                        <p>Design visuel moderne, épuré et aéré parfaitement cohérent avec la charte graphique. Utilisation des couleurs Alumni TC (#1A365D / #3182CE), espaces blancs abondants, navigation intuitive.</p>
+                    </div>
+                    <div class="crm-feature">
+                        <h4><i class="fas fa-rocket"></i> Performance optimisée</h4>
+                        <p>Temps de chargement réduit, optimisation des images, code propre et structuré pour une expérience utilisateur fluide et agréable.</p>
+                    </div>
+                </div>
+                
+                <h3>Cohérence globale et arborescence</h3>
+                <p>Sur l'ensemble du site, j'ai voulu garder :</p>
+                <ul>
+                    <li>Un header identique avec les mêmes liens (Accueil, À propos, Promotions, Évènements, Annuaire, Contact, Espace membre).</li>
+                    <li>Un footer riche avec navigation, services et contact, plus mentions légales et politique de confidentialité.</li>
+                    <li>Les mêmes chiffres clés (200+ alumni, 7 promotions, 85% insertion, 30 mentors) partout.</li>
+                    <li>Les mêmes personnages (Anaïs, Madlyne, Yannis, Samy) pour raconter une histoire cohérente.</li>
+                    <li>L'arborescence fonctionne bien pour un projet : chaque page a un rôle clair (Accueil = vitrine, À propos = identité et histoire, Annuaire = outil, Contact = entrée relationnelle).</li>
+                </ul>
+                
+                <div class="highlight-box">
+                    <h4>Note sur les chiffres</h4>
+                    <p>Le site affiche <strong>6 promotions récentes (2018-2024)</strong> car ces promotions sont les plus actives et connectées, tandis que le dossier mentionne <strong>7 promotions au total (depuis 2018)</strong> pour montrer l'étendue du potentiel.</p>
+                </div>
+            </div>
+            
+            <div class="tab-navigation">
+                <button class="btn prev-tab" data-prev="tab-8"><i class="fas fa-arrow-left"></i> Objectifs SMART</button>
+                <button class="btn next-tab" data-next="tab-10">Film de Présentation <i class="fas fa-arrow-right"></i></button>
+            </div>
+        </section>
+        
+        <!-- Onglet 10: Film de Présentation -->
+        <section id="tab-10" class="tab-content">
+            <h1>Film de Présentation</h1>
+            
+            <div class="card fade-in">
+                <h2>Film de Présentation du Réseau</h2>
+                <p>Le film de présentation de 47 secondes constitue un élément central et stratégique de la communication de lancement du réseau Alumni TC 974, conçue spécifiquement pour être diffusée massivement sur LinkedIn, Instagram et le site web.</p>
+                
+                <div class="video-container">
+                    <iframe class="video-embed" src="https://www.youtube.com/embed/jrOCst-dgpI" title="Film de présentation Alumni TC 974" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                    <div class="video-info">
+                        <div class="video-title">Alumni TC 974 : Film de Présentation</div>
+                        <p>Durée : 47 secondes | Format : Short YouTube 9:16 vertical optimisé mobile | Lien : <a href="https://youtube.com/shorts/jrOCst-dgpI" target="_blank">youtube.com/shorts/jrOCst-dgpI</a></p>
+                    </div>
+                </div>
+                
+                <h3>Concept créatif</h3>
+                <p>Le concept créatif repose sur une incarnation personnelle authentique du message. Je me suis volontairement mis en scène dans l'intégralité des plans pour créer une connexion directe, humaine et sincère avec les spectateurs, principalement d'anciens TC qui peuvent facilement s'identifier à mon parcours d'étudiant et à ma trajectoire.</p>
+                
+                <h3>Choix de production</h3>
+                <div class="grid-2">
+                    <div>
+                        <h4>Lieu de tournage</h4>
+                        <p>Tournage à la bibliothèque universitaire de l'IUT de Saint-Pierre, lieu emblématique et hautement symbolique chargé de souvenirs communs pour absolument tous les TC. Ce choix déclenche un puissant effet de nostalgie positive chez les anciens.</p>
+                        
+                        <h4>Tenue vestimentaire</h4>
+                        <p>Tenue sobre, moderne et décontractée correspondant parfaitement aux codes vestimentaires de la jeunesse étudiante réunionnaise actuelle, renforçant l'authenticité perçue et la proximité générationnelle.</p>
+                    </div>
+                    <div>
+                        <h4>Choix techniques</h4>
+                        <ul>
+                            <li><strong>Format :</strong> Vertical 9:16 (1080x1920px) optimisé pour mobile (YouTube Shorts)</li>
+                            <li><strong>Durée :</strong> 47 secondes respectant la règle des 60 secondes maximum</li>
+                            <li><strong>Rythme :</strong> Montage dynamique avec 8 plans (moyenne d'un changement toutes les 6 secondes)</li>
+                            <li><strong>Sous-titres :</strong> Ajout systématique pour accessibilité et visionnage silencieux</li>
+                            <li><strong>Diffusion :</strong> Publier sur YouTube Shorts pour un maximum de visibilité organique</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <h3>Storyboard détaillé</h3>
+                <div class="storyboard">
+                    <div class="storyboard-item">
+                        <img src="images/film-plan-01.png" alt="Plan 1 : Introduction institutionnelle" class="storyboard-img">
+                        <div class="storyboard-time">0-2s</div>
+                        <div class="storyboard-desc">Logo IUT + titre "Alumni TC Réunion"</div>
+                    </div>
+                    <div class="storyboard-item">
+                        <img src="images/film-plan-02.png" alt="Plan 2 : Descente escaliers" class="storyboard-img">
+                        <div class="storyboard-time">2-7s</div>
+                        <div class="storyboard-desc">Descente dynamique des escaliers - Accroche émotionnelle</div>
+                    </div>
+                    <div class="storyboard-item">
+                        <img src="images/film-plan-03.png" alt="Plan 3 : Marche couloir" class="storyboard-img">
+                        <div class="storyboard-time">7-13s</div>
+                        <div class="storyboard-desc">Marche face caméra - Diversité des parcours</div>
+                    </div>
+                    <div class="storyboard-item">
+                        <img src="images/film-plan-04.png" alt="Plan 4 : Face caméra" class="storyboard-img">
+                        <div class="storyboard-time">13-20s</div>
+                        <div class="storyboard-desc">Face caméra statique - Présentation de la solution</div>
+                    </div>
+                    <div class="storyboard-item">
+                        <img src="images/film-plan-05.png" alt="Plan 5 : Assis escaliers" class="storyboard-img">
+                        <div class="storyboard-time">20-27s</div>
+                        <div class="storyboard-desc">Assis sur escaliers - Fonctions du réseau</div>
+                    </div>
+                    <div class="storyboard-item">
+                        <img src="images/film-plan-06.png" alt="Plan 6 : Descente énergique" class="storyboard-img">
+                        <div class="storyboard-time">27-36s</div>
+                        <div class="storyboard-desc">Descente énergique - Appel à l'action avec chiffres</div>
+                    </div>
+                    <div class="storyboard-item">
+                        <img src="images/film-plan-07.png" alt="Plan 7 : Transition" class="storyboard-img">
+                        <div class="storyboard-time">36-42s</div>
+                        <div class="storyboard-desc">Transition vers l'extérieur</div>
+                    </div>
+                    <div class="storyboard-item">
+                        <img src="images/film-plan-08.png" alt="Plan 8 : Conclusion" class="storyboard-img">
+                        <div class="storyboard-time">42-47s</div>
+                        <div class="storyboard-desc">Marche déterminée - Conclusion familiale</div>
+                    </div>
+                </div>
+                
+                <h3>Structure narrative</h3>
+                <p>La structure narrative de la vidéo suit rigoureusement un script articulé en cinq temps :</p>
+                <ol>
+                    <li><strong>Question existentielle</strong> post-diplôme créant l'accroche</li>
+                    <li><strong>Diversité assumée</strong> des trajectoires possibles post-TC</li>
+                    <li><strong>Présentation de la solution</strong> Alumni TC comme réponse</li>
+                    <li><strong>Appel à l'action explicite</strong> avec chiffres clés (200+ alumni, 7 promotions)</li>
+                    <li><strong>Conclusion émotionnelle</strong> sur l'esprit famille TC</li>
+                </ol>
+                
+                <div class="highlight-box">
+                    <h4>Avantages du format YouTube Shorts</h4>
+                    <p>Le choix de publier la vidéo en format YouTube Shorts (plutôt qu'un fichier .mov lourd) offre plusieurs avantages :</p>
+                    <ul>
+                        <li><strong>Accessibilité maximale :</strong> Lecture directe depuis n'importe quel navigateur sans téléchargement</li>
+                        <li><strong>Visibilité organique :</strong> L'algorithme YouTube favorise les Shorts dans son exploration</li>
+                        <li><strong>Économie d'espace :</strong> Pas de fichier lourd à stocker ou transmettre</li>
+                        <li><strong>Analytics intégrés :</strong> Suivi précis des vues, durée de visionnage, audience</li>
+                        <li><strong>Partage facilité :</strong> Lien unique simple à partager sur tous les réseaux</li>
+                    </ul>
+                </div>
+                
+                <div class="highlight-box">
+                    <h4>Budget de production</h4>
+                    <p>Cette vidéo a été entièrement réalisée en autonomie complète, démontrant concrètement les compétences professionnelles acquises durant la formation TC tout en minimisant drastiquement les coûts de production (<strong>budget total : 0€</strong>).</p>
+                </div>
+            </div>
+            
+            <div class="tab-navigation">
+                <button class="btn prev-tab" data-prev="tab-9"><i class="fas fa-arrow-left"></i> Production Digitale</button>
+                <button class="btn next-tab" data-next="tab-11">Réseaux Sociaux <i class="fas fa-arrow-right"></i></button>
+            </div>
+        </section>
+        
+        <!-- Onglet 11: Réseaux Sociaux -->
+        <section id="tab-11" class="tab-content">
+            <h1>Contenus pour Réseaux Sociaux</h1>
+            
+            <div class="card fade-in">
+                <h2>Stratégie de Contenu Social Media</h2>
+                <p>La production de contenus visuels cohérents avec l'identité de marque constitue un enjeu crucial pour l'animation quotidienne du réseau sur les plateformes sociales. Deux formats principaux ont été développés pour Instagram : le post carré format 1080x1080px optimisé pour le feed permanent, et la story verticale format 1080x1920px pour contenus éphémères et interactifs.</p>
+                
+                <div class="social-examples">
+                    <div class="social-post">
+                        <img src="images/instagram-post.png" alt="Post Instagram - Annonce Afterwork" class="social-img">
+                        <div class="social-info">
+                            <h4>Post Instagram - Annonce Afterwork</h4>
+                            <p>Format carré (1080x1080px) annonçant un événement Afterwork Alumni TC prévu le 20 mars 2026 à l'IUT de Saint-Pierre. Respect parfait de la charte graphique avec utilisation cohérente des couleurs Alumni TC, logo visible, appel à l'action explicite, et intégration du logo officiel de l'IUT.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="social-post">
+                        <img src="images/instagram-story.png" alt="Story Instagram - Sondage interactif" class="social-img">
+                        <div class="social-info">
+                            <h4>Story Instagram - Sondage interactif</h4>
+                            <p>Format vertical (1080x1920px) proposant un sondage engageant : "Quel secteur vous intéresse le plus pour votre carrière ?" avec options sectorielles (Banque Finance, Tech Digital, Commerce Retail). Ce type de contenu génère naturellement de l'engagement mesurable tout en permettant de mieux comprendre les aspirations professionnelles de la communauté.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <h3>Adaptation au format et à la plateforme</h3>
+                <p>L'ensemble des visuels créés pour les réseaux sociaux respecte scrupuleusement la charte graphique (couleurs, typographies, logo) tout en adaptant intelligemment le ton et le style aux codes spécifiques de chaque plateforme sociale :</p>
+                
+                <div class="grid-3">
+                    <div class="card">
+                        <h4>Instagram</h4>
+                        <ul>
+                            <li>Ton accessible, chaleureux, authentique</li>
+                            <li>Contenus visuels impactants</li>
+                            <li>Stories interactives quotidiennes</li>
+                            <li>Utilisation des hashtags pertinents</li>
+                        </ul>
+                    </div>
+                    <div class="card">
+                        <h4>LinkedIn</h4>
+                        <ul>
+                            <li>Ton professionnel, expert, factuel</li>
+                            <li>Articles longs à forte valeur ajoutée</li>
+                            <li>Focus sur le networking professionnel</li>
+                            <li>Optimisation pour la recherche d'emploi</li>
+                        </ul>
+                    </div>
+                    <div class="card">
+                        <h4>Newsletter</h4>
+                        <ul>
+                            <li>Ton institutionnel mais engageant</li>
+                            <li>Contenus exclusifs et utiles</li>
+                            <li>Personnalisation selon le profil</li>
+                            <li>Call-to-action clairs et mesurables</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <h3>Calendrier éditorial type</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Jour</th>
+                            <th>Instagram</th>
+                            <th>LinkedIn</th>
+                            <th>Newsletter</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Lundi</strong></td>
+                            <td>Photo plante "star" + conseil entretien</td>
+                            <td>Article de fond sur tendances secteur</td>
+                            <td rowspan="5">Envoyée le 1er lundi du mois</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Mardi</strong></td>
+                            <td>Story interactive (quiz métiers)</td>
+                            <td>Offre d'emploi exclusive</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Mercredi</strong></td>
+                            <td>Témoignage ancien en carrousel</td>
+                            <td>Partage article blog</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Jeudi</strong></td>
+                            <td>Annonce événement à venir</td>
+                            <td>Portrait alumni inspirant</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Vendredi</strong></td>
+                            <td>Story coulisses + questions/réponses</td>
+                            <td>Bilan semaine + conseils carrière</td>
+                        </tr>
+                    </tbody>
+                </table>
+                
+                <div class="highlight-box">
+                    <h4>Objectif d'engagement</h4>
+                    <p>L'objectif est d'atteindre un taux d'engagement moyen de 3% minimum sur l'ensemble des publications LinkedIn et Instagram dans les douze premiers mois d'activité. Ce taux correspond aux standards observés pour les comptes professionnels de taille comparable dans le secteur éducatif.</p>
+                </div>
+            </div>
+            
+            <div class="tab-navigation">
+                <button class="btn prev-tab" data-prev="tab-10"><i class="fas fa-arrow-left"></i> Film de Présentation</button>
+                <button class="btn next-tab" data-next="tab-12">Stratégie CRM <i class="fas fa-arrow-right"></i></button>
+            </div>
+        </section>
+        
+        <!-- Onglet 12: Stratégie CRM -->
+        <section id="tab-12" class="tab-content">
+            <h1>Stratégie CRM avec HubSpot</h1>
+            
+            <div class="card fade-in">
+                <h2>Gestion Professionnelle du Réseau</h2>
+                <p>La gestion professionnelle et pérenne du réseau Alumni TC 974 nécessite impérativement un outil CRM (Customer Relationship Management) performant permettant de centraliser intelligemment toutes les données membres, d'automatiser les communications récurrentes, de suivre précisément l'engagement et les interactions, et d'analyser finement les performances pour ajuster continuellement la stratégie.</p>
+                
+                <h3>Choix de HubSpot CRM</h3>
+                <p>Après évaluation comparative rigoureuse de plusieurs solutions du marché, le choix s'est logiquement porté sur HubSpot CRM pour quatre raisons décisives :</p>
+                
+                <div class="crm-features">
+                    <div class="crm-feature">
+                        <h4><i class="fas fa-euro-sign"></i> Version gratuite complète</h4>
+                        <p>HubSpot propose une version gratuite extrêmement complète et généreuse sans limite absolue de contacts ni restriction temporelle, idéale pour un réseau en phase de lancement ne disposant d'aucun budget marketing dédié.</p>
+                    </div>
+                    <div class="crm-feature">
+                        <h4><i class="fas fa-user-friends"></i> Interface intuitive</h4>
+                        <p>Interface utilisateur particulièrement intuitive, claire et accessible même pour des non-spécialistes, ne nécessitant pas de formation technique longue et coûteuse pour les futurs administrateurs étudiants.</p>
+                    </div>
+                    <div class="crm-feature">
+                        <h4><i class="fas fa-cogs"></i> Automatisations puissantes</h4>
+                        <p>Fonctionnalités natives d'automatisation marketing (workflows sophistiqués, emails automatiques, segmentation dynamique) permettant de maintenir une animation régulière sans intervention manuelle quotidienne.</p>
+                    </div>
+                    <div class="crm-feature">
+                        <h4><i class="fas fa-plug"></i> Écosystème d'intégrations</h4>
+                        <p>Écosystème d'intégrations très riche permettant de connecter facilement HubSpot avec le site web, les formulaires d'inscription, les réseaux sociaux, et les outils d'emailing.</p>
+                    </div>
+                </div>
+                
+                <h3>Configuration de la base de données</h3>
+                <p>La structure de la base de données a été soigneusement pensée avec création de propriétés personnalisées spécifiquement adaptées aux besoins uniques du réseau Alumni :</p>
+                
+                <ul>
+                    <li><strong>Promotion de diplôme</strong> : Liste déroulante 2018-2025 (7 promotions)</li>
+                    <li><strong>Secteur d'activité professionnel actuel</strong> : Commerce, marketing, digital, banque, tourisme</li>
+                    <li><strong>Fonction précise occupée</strong> : Commercial, chef de produit, responsable communication, entrepreneur</li>
+                    <li><strong>Localisation géographique</strong> : Réunion, métropole, international</li>
+                    <li><strong>Disponibilité pour mentorat</strong> : Oui/non/peut-être</li>
+                    <li><strong>Acceptation d'être contacté</strong> : Pour offres d'emploi</li>
+                    <li><strong>Statut d'ancien élève</strong> : Actif, inactif, à relancer</li>
+                </ul>
+                
+                <h3>Workflows d'automatisation</h3>
+                <p>Les workflows d'automatisation sont paramétrés pour gérer automatiquement les communications récurrentes sans intervention manuelle :</p>
+                
+                <div class="grid-3">
+                    <div class="card">
+                        <h4>Onboarding</h4>
+                        <p>Email de bienvenue automatique envoyé une heure après validation administrative, puis email de découverte à J+3 présentant les fonctionnalités principales.</p>
+                    </div>
+                    <div class="card">
+                        <h4>Newsletter mensuelle</h4>
+                        <p>Envoi automatique le premier lundi de chaque mois avec actualités marquantes, nouvelles offres d'emploi, témoignages inspirants et événements à venir.</p>
+                    </div>
+                    <div class="card">
+                        <h4>Rappel d'événement</h4>
+                        <p>Email de rappel à J-7 puis SMS de dernière minute à J-1 pour tous les inscrits confirmés à un afterwork ou job dating.</p>
+                    </div>
+                </div>
+                
+                <div class="highlight-box">
+                    <h4>Segmentation pour communication ciblée</h4>
+                    <p>Grâce aux propriétés personnalisées, HubSpot permet une segmentation fine des 200+ alumni pour des communications ultra-ciblées :</p>
+                    <ul>
+                        <li>Envoyer des offres d'emploi dans le marketing digital uniquement aux alumni intéressés par ce secteur</li>
+                        <li>Proposer du mentorat aux jeunes diplômés en les mettant en relation avec des alumni expérimentés volontaires</li>
+                        <li>Informer spécifiquement les alumni basés à La Réunion des événements locaux</li>
+                        <li>Cibler les promotions spécifiques (ex: promotion 2020) pour des retrouvailles</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="tab-navigation">
+                <button class="btn prev-tab" data-prev="tab-11"><i class="fas fa-arrow-left"></i> Réseaux Sociaux</button>
+                <button class="btn next-tab" data-next="tab-13">Conclusion <i class="fas fa-arrow-right"></i></button>
+            </div>
+        </section>
+        
+        <!-- Onglet 13: Conclusion -->
+        <section id="tab-13" class="tab-content">
+            <h1>Conclusion et Perspectives</h1>
+            
+            <div class="card fade-in">
+                <div class="conclusion-highlight">
+                    <h2>Alumni TC 974 : Un Réseau pour l'Avenir</h2>
+                    <p>Ce projet de développement digital représente une opportunité stratégique majeure pour renforcer durablement les liens entre les générations de diplômés TC et créer une communauté d'entraide professionnelle active et pérenne.</p>
+                </div>
+                
+                <h3>Synthèse des apports du projet</h3>
+                <div class="grid-3">
+                    <div class="card">
+                        <h4>Pour les étudiants</h4>
+                        <p>Accès facilité à des opportunités professionnelles, conseils de carrière personnalisés, mentorat par des alumni expérimentés, et réseau mobilisable dès l'entrée sur le marché du travail.</p>
+                    </div>
+                    <div class="card">
+                        <h4>Pour les alumni</h4>
+                        <p>Valorisation des parcours professionnels, opportunités de recrutement de talents qualifiés, développement d'affaires, et sentiment d'appartenance à une communauté professionnelle.</p>
+                    </div>
+                    <div class="card">
+                        <h4>Pour le département TC</h4>
+                        <p>Amélioration des taux d'insertion professionnelle, renforcement de l'attractivité de la formation, création d'un dispositif de suivi des diplômés, et développement de partenariats avec le tissu économique local.</p>
+                    </div>
+                </div>
+                
+                <h3>Compétences développées</h3>
+                <p>Ce projet m'a permis de mobiliser et développer de nombreuses compétences professionnelles :</p>
+                
+                <ul>
+                    <li><strong>Stratégie marketing</strong> : Définition d'une identité de marque, segmentation de cible, élaboration d'un marketing mix adapté</li>
+                    <li><strong>Communication digitale</strong> : Production de contenus visuels, stratégie social media, création vidéo (YouTube Shorts)</li>
+                    <li><strong>Gestion de projet</strong> : Planification, coordination d'équipe, respect des délais, gestion des ressources</li>
+                    <li><strong>Analyse et diagnostic</strong> : Étude de marché, analyse SWOT, définition d'objectifs SMART</li>
+                    <li><strong>Développement web</strong> : Conception de site, UX/UI design, intégration de contenus multimédias, déploiement GitHub</li>
+                    <li><strong>CRM et automation</strong> : Configuration HubSpot, création de workflows, segmentation avancée</li>
+                </ul>
+                
+                <h3>Résultats obtenus et cohérence globale</h3>
+                <p>Ce dossier démontre une <strong>cohérence parfaite</strong> entre tous les éléments du projet :</p>
+                
+                <div class="highlight-box">
+                    <h4>✅ Cohérences vérifiées</h4>
+                    <ul>
+                        <li><strong>Chiffres unifiés :</strong> 200+ alumni partout (dossier et site), 7 promotions mentionnées (dossier) / 6 récentes affichées (site avec note explicative)</li>
+                        <li><strong>Identité visuelle cohérente :</strong> Logo noir et blanc (print) / couleur (web), palette #1A365D / #3182CE partout, police Raleway unique</li>
+                        <li><strong>Liens fonctionnels :</strong> Site GitHub opérationnel, vidéo YouTube Shorts accessible, toutes les images référencées existent</li>
+                        <li><strong>Structure logique :</strong> Arborescence du site respectée, navigation identique partout, contenu cohérent entre les pages</li>
+                        <li><strong>Production digitale complète :</strong> Site web + vidéo + contenus réseaux sociaux + stratégie CRM</li>
+                    </ul>
+                </div>
+                
+                <h3>Perspectives d'évolution</h3>
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <div class="timeline-content">
+                            <div class="timeline-date">Court terme (2026)</div>
+                            <h4>Lancement et premières inscriptions</h4>
+                            <p>Déploiement du site web, campagne de lancement, recrutement des 200 premiers membres, organisation des premiers événements networking.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="timeline-item">
+                        <div class="timeline-content">
+                            <div class="timeline-date">Moyen terme (2027)</div>
+                            <h4>Consolidation et développement</h4>
+                            <p>Analyse des données, ajustement de la stratégie, développement de nouvelles fonctionnalités, partenariats avec des entreprises locales, lancement du programme de mentorat.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="timeline-item">
+                        <div class="timeline-content">
+                            <div class="timeline-date">Long terme (2028+)</div>
+                            <h4>Pérennisation et autonomie</h4>
+                            <p>Création d'une association, gouvernance démocratique, développement d'une application mobile, cotisation symbolique, transmission aux promotions suivantes.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="highlight-box">
+                    <h4>Valeur ajoutée durable</h4>
+                    <p>Au-delà des livrables techniques produits, ce projet représente la construction d'un héritage précieux pour les générations futures de TC réunionnais. En créant cette infrastructure digitale et communautaire robuste, en documentant tous les processus pour faciliter la transmission, et en posant les fondations d'une gouvernance pérenne, j'offre aux futurs diplômés TC de La Réunion ce que j'aurais aimé avoir à ma sortie de formation : un tremplin concret vers le succès professionnel et une communauté solidaire sur laquelle compter véritablement.</p>
+                </div>
+                
+                <div class="research-team">
+                    <img src="images/my-photo.png" alt="Lucas Fontaine" class="team-avatar">
+                    <div class="team-info">
+                        <h4>Lucas FONTAINE</h4>
+                        <p class="team-description">Porteur du projet - Étudiant en BUT TC 3ème année</p>
+                        <p>Ce dossier représente six mois de travail intensif, combinant recherche, analyse, création et développement. Je remercie les 9 étudiants qui ont participé à l'étude de marché, ainsi que les enseignants du département TC pour leur soutien et leurs conseils.</p>
+                    </div>
+                </div>
+                
+                <div class="tab-navigation">
+                    <button class="btn prev-tab" data-prev="tab-12"><i class="fas fa-arrow-left"></i> Stratégie CRM</button>
+                    <div></div>
+                </div>
+            </div>
+        </section>
+    </main>
+    
+    <!-- Pied de page -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div>
+                    <div class="footer-logo">ALUMNI TC 974</div>
+                    <div class="footer-info">Projet de Développement Digital - SAÉ 2025-2026</div>
+                    <div class="footer-info">IUT de La Réunion - Département Techniques de Commercialisation</div>
+                </div>
+                <div>
+                    <a href="https://github.com/Lucas26999/alumni-tc-974" class="github-link" target="_blank">
+                        <i class="fab fa-github"></i>
+                        <span>Voir le projet sur GitHub</span>
+                    </a>
+                    <div class="footer-info" style="margin-top: 10px;">
+                        <a href="https://htmlpreview.github.io/?https://raw.githubusercontent.com/Lucas26999/alumni-tc-974/refs/heads/main/alumni-site/contact.html" style="color: var(--white); text-decoration: underline;" target="_blank">Accéder au site web</a> | 
+                        <a href="https://youtube.com/shorts/jrOCst-dgpI" style="color: var(--white); text-decoration: underline;" target="_blank">Voir la vidéo</a>
+                    </div>
+                    <div class="footer-info" style="margin-top: 10px;">© 2026 - Lucas FONTAINE</div>
+                </div>
+            </div>
+        </div>
+    </footer>
+    
+    <!-- Bouton de retour en haut -->
+    <div class="progress-container">
+        <button class="progress-btn" id="backToTop">
+            <i class="fas fa-arrow-up"></i>
+        </button>
+    </div>
+    
+    <script>
+        // Navigation entre onglets
+        document.addEventListener('DOMContentLoaded', function() {
+            const tabButtons = document.querySelectorAll('.tab-btn');
+            const tabContents = document.querySelectorAll('.tab-content');
+            const pageIndicator = document.getElementById('pageIndicator');
+            const backToTop = document.getElementById('backToTop');
+            const githubLink = document.getElementById('githubLink');
+            
+            // Configuration des graphiques
+            setupCharts();
+            
+            // Navigation par onglets
+            tabButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    const tabId = button.getAttribute('data-tab');
+                    
+                    // Désactiver tous les onglets
+                    tabButtons.forEach(btn => btn.classList.remove('active'));
+                    tabContents.forEach(content => content.classList.remove('active'));
+                    
+                    // Activer l'onglet sélectionné
+                    button.classList.add('active');
+                    document.getElementById(tabId).classList.add('active');
+                    
+                    // Mettre à jour l'indicateur de page
+                    updatePageIndicator(button.textContent);
+                    
+                    // Scroller vers le haut de la section
+                    window.scrollTo({ top: main.offsetTop - 150, behavior: 'smooth' });
+                });
+            });
+            
+            // Navigation précédent/suivant
+            document.querySelectorAll('.prev-tab, .next-tab').forEach(button => {
+                button.addEventListener('click', function() {
+                    let targetTab;
+                    if (this.classList.contains('prev-tab')) {
+                        targetTab = this.getAttribute('data-prev');
+                    } else {
+                        targetTab = this.getAttribute('data-next');
+                    }
+                    
+                    // Trouver et cliquer sur le bouton d'onglet correspondant
+                    document.querySelector(`.tab-btn[data-tab="${targetTab}"]`).click();
+                });
+            });
+            
+            // Bouton retour en haut
+            backToTop.addEventListener('click', () => {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+            
+            // Afficher/masquer le bouton retour en haut
+            window.addEventListener('scroll', () => {
+                if (window.pageYOffset > 300) {
+                    backToTop.style.display = 'flex';
+                } else {
+                    backToTop.style.display = 'none';
+                }
+            });
+            
+            // Lien GitHub
+            githubLink.addEventListener('click', function(e) {
+                e.preventDefault();
+                window.open(this.href, '_blank');
+            });
+            
+            // Mettre à jour l'indicateur de page
+            function updatePageIndicator(pageName) {
+                pageIndicator.textContent = pageName;
+            }
+            
+            // Configuration des graphiques interactifs
+            function setupCharts() {
+                // Graphique 1 : Importance du réseau
+                const chartImportance = document.getElementById('chartImportance');
+                if (chartImportance) {
+                    const importanceData = [
+                        { label: 'Très important', value: 65, color: '#3182CE' },
+                        { label: 'Important', value: 20, color: '#63B3ED' },
+                        { label: 'Neutre', value: 10, color: '#90CDF4' },
+                        { label: 'Peu important', value: 5, color: '#BEE3F8' }
+                    ];
+                    
+                    importanceData.forEach(item => {
+                        const bar = document.createElement('div');
+                        bar.className = 'chart-bar';
+                        bar.style.height = `${item.value * 3}px`;
+                        bar.style.backgroundColor = item.color;
+                        
+                        const value = document.createElement('div');
+                        value.className = 'chart-value';
+                        value.textContent = `${item.value}%`;
+                        
+                        const label = document.createElement('div');
+                        label.className = 'chart-label';
+                        label.textContent = item.label;
+                        
+                        bar.appendChild(value);
+                        bar.appendChild(label);
+                        chartImportance.appendChild(bar);
+                    });
+                }
+                
+                // Graphique 2 : Services souhaités
+                const chartServices = document.getElementById('chartServices');
+                if (chartServices) {
+                    const servicesData = [
+                        { label: 'Opportunités pro', value: 90, color: '#3182CE' },
+                        { label: 'Mise en relation', value: 85, color: '#4299E1' },
+                        { label: 'Événements', value: 80, color: '#63B3ED' },
+                        { label: 'Mentorat', value: 70, color: '#90CDF4' },
+                        { label: 'Ressources', value: 60, color: '#BEE3F8' }
+                    ];
+                    
+                    servicesData.forEach(item => {
+                        const bar = document.createElement('div');
+                        bar.className = 'chart-bar';
+                        bar.style.height = `${item.value * 2.5}px`;
+                        bar.style.backgroundColor = item.color;
+                        
+                        const value = document.createElement('div');
+                        value.className = 'chart-value';
+                        value.textContent = `${item.value}%`;
+                        
+                        const label = document.createElement('div');
+                        label.className = 'chart-label';
+                        label.textContent = item.label;
+                        
+                        bar.appendChild(value);
+                        bar.appendChild(label);
+                        chartServices.appendChild(bar);
+                    });
+                }
+                
+                // Graphique 3 : Types de contenu
+                const chartContentTypes = document.getElementById('chartContentTypes');
+                if (chartContentTypes) {
+                    const contentData = [
+                        { label: 'Témoignages', value: 20, color: '#3182CE' },
+                        { label: 'Offres pro', value: 25, color: '#4299E1' },
+                        { label: 'Conseils carrière', value: 15, color: '#63B3ED' },
+                        { label: 'Actualités', value: 20, color: '#90CDF4' },
+                        { label: 'Interactif', value: 10, color: '#BEE3F8' },
+                        { label: 'Coulisses', value: 10, color: '#EBF8FF' }
+                    ];
+                    
+                    contentData.forEach(item => {
+                        const bar = document.createElement('div');
+                        bar.className = 'chart-bar';
+                        bar.style.height = `${item.value * 3}px`;
+                        bar.style.backgroundColor = item.color;
+                        
+                        const value = document.createElement('div');
+                        value.className = 'chart-value';
+                        value.textContent = `${item.value}%`;
+                        
+                        const label = document.createElement('div');
+                        label.className = 'chart-label';
+                        label.textContent = item.label;
+                        
+                        bar.appendChild(value);
+                        bar.appendChild(label);
+                        chartContentTypes.appendChild(bar);
+                    });
+                }
+            }
+            
+            // Animation au défilement
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('fade-in');
+                    }
+                });
+            }, observerOptions);
+            
+            // Observer les cartes pour les animations
+            document.querySelectorAll('.card, .highlight-box, .gallery-item').forEach(el => {
+                observer.observe(el);
+            });
+            
+            // Initialiser l'indicateur de page
+            updatePageIndicator('Introduction & Sommaire');
+        });
+    </script>
+</body>
+</html>
